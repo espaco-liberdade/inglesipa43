@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aula 43: Conversas da Vida Real - Em Restaurantes, Cafés e Bares</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET E BASE --- */
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px 15px;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* --- TIPOGRAFIA --- */
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+            line-height: 1.3;
+        }
+        
+        h2, h3, h4 { color: #2c3e50; margin-top: 25px; }
+        h3 { color: #34495e; font-size: 1.25rem; border-left: 4px solid #3498db; padding-left: 10px; }
+        h4 { color: #c0392b; font-size: 1.1rem; margin-bottom: 10px; }
+        
+        p, li { font-size: 1rem; margin-bottom: 10px; }
+        
+        .emoji-large { font-size: 1.5rem; }
+        .emoji-small { font-size: 1.2rem; }
+
+        /* --- DESTAQUES E CAIXAS --- */
+        .theme-intro, .nota-gramatical, .nota-dica, .secao-exercicios, .extra-task {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 5px solid transparent;
+        }
+
+        .theme-intro { background-color: #eaf2f8; border-left-color: #3498db; }
+        .nota-gramatical { background-color: #ecf0f1; border-left-color: #f39c12; }
+        .nota-dica { background-color: #e8f6f3; border-left-color: #16a085; }
+        .extra-task { background-color: #f5eef8; border-left-color: #9b59b6; }
+        .secao-exercicios { background-color: #fff8e1; border-left-color: #f39c12; }
+
+        .example-word { color: #2980b9; font-weight: 700; }
+        
+        /* --- ESTILOS DE DIÁLOGO (CARDS) --- */
+        .dialogue-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            border-left: 4px solid #3498db;
+        }
+
+        .dialogue-title {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            display: block;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 5px;
+        }
+
+        .dialogue-line {
+            margin-bottom: 10px;
+        }
+
+        .speaker {
+            font-weight: 600;
+            color: #e67e22;
+            font-size: 0.9rem;
+            margin-right: 5px;
+            display: block;
+        }
+
+        .english-text {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .portuguese-translation {
+            display: block;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 2px;
+        }
+
+        /* --- BOTÃO DE NAVEGAÇÃO --- */
+        .nav-btn {
+            display: block;
+            width: 100%;
+            background-color: #34495e;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin: 10px 0;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .nav-btn:hover { background-color: #2c3e50; }
+
+        /* --- BOTÃO DE ÁUDIO --- */
+        .audio-btn-inline {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            vertical-align: middle;
+            margin-left: 5px;
+            padding: 0 5px;
+        }
+
+        /* --- GABARITO (DETAILS/SUMMARY) --- */
+        details.gabarito {
+            margin-top: 20px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        
+        details.gabarito summary {
+            font-weight: bold;
+            cursor: pointer;
+            color: #2c3e50;
+            padding: 10px;
+            list-style: none;
+        }
+        
+        details.gabarito summary::after { content: " 👇"; }
+        details.gabarito[open] summary::after { content: " 👆"; }
+
+        .gabarito-content {
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .quiz-options {
+            list-style-type: lower-alpha;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Botão Navegação Topo -->
+        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
+
+        <h1>Aula 43: Conversas da Vida Real - Em Restaurantes, Cafés e Bares <span class="emoji-large">🍽️☕🍻</span></h1>
+
+        <div class="theme-intro">
+            <p>Bem-vindo(a) à Aula 43! <span class="emoji-small">🎉</span></p>
+            <p><strong>Objetivo:</strong> Nesta aula, vamos praticar a compreensão e o uso do inglês em <strong>situações reais</strong> através de 30 mini-diálogos. O foco é ver como a gramática e o vocabulário que aprendemos se aplicam em conversas sobre <strong>fazer pedidos, interagir com garçons, resolver problemas e socializar em restaurantes, cafés e pubs</strong>. Aproveite para praticar sua escuta e fala!</p>
+        </div>
+
+        <h2>43.1 Mini-Diálogos: Situações Gastronômicas</h2>
+        <p>Toque no ícone de áudio 🔊 para ouvir a frase em inglês.</p>
+
+        <!-- 1. Fazer uma Reserva -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">1. Fazer uma Reserva (Booking a Table)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">Hello, I'd like to <span class="example-word">make a reservation</span> for two people for tonight at 8 PM, please.</span>
+                <button class="audio-btn-inline" onclick="playAudio('Hello, I\'d like to make a reservation for two people for tonight at 8 PM, please.')">🔊</button>
+                <span class="portuguese-translation">Olá, gostaria de fazer uma reserva para duas pessoas para hoje às 20h, por favor.</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Recepcionista:</span>
+                <span class="english-text">Certainly. Under what name?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Certainly. Under what name?')">🔊</button>
+                <span class="portuguese-translation">Certamente. Em que nome?</span>
+            </div>
+        </div>
+
+        <!-- 2. Chegando ao Restaurante -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">2. Chegando ao Restaurante (Arriving)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">Hi, we have a reservation for two <span class="example-word">under the name</span> Silva.</span>
+                <button class="audio-btn-inline" onclick="playAudio('Hi, we have a reservation for two under the name Silva.')">🔊</button>
+                <span class="portuguese-translation">Oi, temos uma reserva para dois em nome de Silva.</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Recepcionista:</span>
+                <span class="english-text">Perfect. Right this way, please.</span>
+                <button class="audio-btn-inline" onclick="playAudio('Perfect. Right this way, please.')">🔊</button>
+                <span class="portuguese-translation">Perfeito. Por aqui, por favor.</span>
+            </div>
+        </div>
+
+        <!-- 3. Pedindo Bebidas -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">3. Pedindo Bebidas (Ordering Drinks)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">Can I get you something to drink?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Can I get you something to drink?')">🔊</button>
+                <span class="portuguese-translation">Aceitam algo para beber?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">Yes, I'll have a glass of red wine, please. And just some water for my friend.</span>
+                <button class="audio-btn-inline" onclick="playAudio('Yes, I\'ll have a glass of red wine, please. And just some water for my friend.')">🔊</button>
+                <span class="portuguese-translation">Sim, vou querer uma taça de vinho tinto, por favor. E apenas água para meu amigo.</span>
+            </div>
+        </div>
+
+        <!-- 4. Pedindo Recomendações -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">4. Pedindo Recomendações (Recommendations)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">Everything looks so good. <span class="example-word">What do you recommend</span>?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Everything looks so good. What do you recommend?')">🔊</button>
+                <span class="portuguese-translation">Tudo parece tão bom. O que você recomenda?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">The lasagna is our specialty. It's very popular.</span>
+                <button class="audio-btn-inline" onclick="playAudio('The lasagna is our specialty. It\'s very popular.')">🔊</button>
+                <span class="portuguese-translation">A lasanha é nossa especialidade. É muito popular.</span>
+            </div>
+        </div>
+
+        <!-- 5. Pedindo uma Entrada -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">5. Pedindo uma Entrada (Ordering Appetizer)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">We'd like to start with the bruschetta, please.</span>
+                <button class="audio-btn-inline" onclick="playAudio('We\'d like to start with the bruschetta, please.')">🔊</button>
+                <span class="portuguese-translation">Gostaríamos de começar com a bruschetta, por favor.</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">Excellent choice. I'll bring that right out.</span>
+                <button class="audio-btn-inline" onclick="playAudio('Excellent choice. I\'ll bring that right out.')">🔊</button>
+                <span class="portuguese-translation">Excelente escolha. Trarei em breve.</span>
+            </div>
+        </div>
+
+        <!-- 6. Pedindo o Prato Principal -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">6. Pedindo o Prato Principal (Main Course)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">Are you ready to order your main course?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Are you ready to order your main course?')">🔊</button>
+                <span class="portuguese-translation">Estão prontos para pedir o prato principal?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">Yes, <span class="example-word">I'll have</span> the salmon, and she will have the carbonara pasta.</span>
+                <button class="audio-btn-inline" onclick="playAudio('Yes, I\'ll have the salmon, and she will have the carbonara pasta.')">🔊</button>
+                <span class="portuguese-translation">Sim, eu vou querer o salmão, e ela vai querer o macarrão à carbonara.</span>
+            </div>
+        </div>
+
+        <!-- 7. Lidando com Alergias -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">7. Lidando com Alergias (Allergies)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">Excuse me, I'm allergic to nuts. <span class="example-word">Does this dish contain</span> any nuts?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Excuse me, I\'m allergic to nuts. Does this dish contain any nuts?')">🔊</button>
+                <span class="portuguese-translation">Com licença, sou alérgico a nozes. Este prato contém nozes?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">Let me check with the chef for you.</span>
+                <button class="audio-btn-inline" onclick="playAudio('Let me check with the chef for you.')">🔊</button>
+                <span class="portuguese-translation">Deixe-me verificar com o chef para você.</span>
+            </div>
+        </div>
+
+        <!-- 8. Fazendo um Pedido Especial -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">8. Pedido Especial (Special Request)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text"><span class="example-word">Could I have</span> the salad without onions, please?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Could I have the salad without onions, please?')">🔊</button>
+                <span class="portuguese-translation">Poderia trazer a salada sem cebola, por favor?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">Of course. No problem at all.</span>
+                <button class="audio-btn-inline" onclick="playAudio('Of course. No problem at all.')">🔊</button>
+                <span class="portuguese-translation">Claro. Sem problemas.</span>
+            </div>
+        </div>
+
+        <!-- 9. Verificando o Pedido -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">9. Verificando o Pedido (Checking Order)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">Excuse me, we've been waiting for a while. <span class="example-word">Is our food coming soon</span>?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Excuse me, we\'ve been waiting for a while. Is our food coming soon?')">🔊</button>
+                <span class="portuguese-translation">Com licença, estamos esperando há um tempo. Nossa comida vem logo?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">I'm very sorry for the delay. I'll check on it right now.</span>
+                <button class="audio-btn-inline" onclick="playAudio('I\'m very sorry for the delay. I\'ll check on it right now.')">🔊</button>
+                <span class="portuguese-translation">Sinto muito pela demora. Vou verificar agora mesmo.</span>
+            </div>
+        </div>
+
+        <!-- 10. Problema com a Comida -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">10. Problema com a Comida (Food Problem)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">I'm sorry, but <span class="example-word">my steak is cold</span>. Could you please heat it up?</span>
+                <button class="audio-btn-inline" onclick="playAudio('I\'m sorry, but my steak is cold. Could you please heat it up?')">🔊</button>
+                <span class="portuguese-translation">Desculpe, mas meu bife está frio. Poderia esquentar, por favor?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">I do apologize. I'll take it back to the kitchen immediately.</span>
+                <button class="audio-btn-inline" onclick="playAudio('I do apologize. I\'ll take it back to the kitchen immediately.')">🔊</button>
+                <span class="portuguese-translation">Peço desculpas. Levarei de volta para a cozinha imediatamente.</span>
+            </div>
+        </div>
+
+        <!-- 11. Elogiando a Comida -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">11. Elogiando (Compliments)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">This is delicious! My compliments to the chef.</span>
+                <button class="audio-btn-inline" onclick="playAudio('This is delicious! My compliments to the chef.')">🔊</button>
+                <span class="portuguese-translation">Isto está delicioso! Meus cumprimentos ao chef.</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">Thank you, I'm glad you're enjoying it.</span>
+                <button class="audio-btn-inline" onclick="playAudio('Thank you, I\'m glad you\'re enjoying it.')">🔊</button>
+                <span class="portuguese-translation">Obrigado, fico feliz que esteja gostando.</span>
+            </div>
+        </div>
+
+        <!-- 12. Pedindo Pizza -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">12. Pedindo Pizza (Ordering Pizza)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">We'd like to order a large pepperoni pizza.</span>
+                <button class="audio-btn-inline" onclick="playAudio('We\'d like to order a large pepperoni pizza.')">🔊</button>
+                <span class="portuguese-translation">Gostaríamos de pedir uma pizza grande de pepperoni.</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Atendente:</span>
+                <span class="english-text">Sure, anything else with that?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Sure, anything else with that?')">🔊</button>
+                <span class="portuguese-translation">Claro, mais alguma coisa com isso?</span>
+            </div>
+        </div>
+
+        <!-- 13. Pedindo Coberturas Extras -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">13. Coberturas Extras (Extra Toppings)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text"><span class="example-word">Can we get</span> extra cheese on one half of the pizza?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Can we get extra cheese on one half of the pizza?')">🔊</button>
+                <span class="portuguese-translation">Podemos colocar queijo extra em uma metade da pizza?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Atendente:</span>
+                <span class="english-text">Yes, we can do that. It's an extra two dollars.</span>
+                <button class="audio-btn-inline" onclick="playAudio('Yes, we can do that. It\'s an extra two dollars.')">🔊</button>
+                <span class="portuguese-translation">Sim, podemos fazer isso. São dois dólares extra.</span>
+            </div>
+        </div>
+
+        <!-- 14. Em um Café -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">14. Em um Café (At a Cafe)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">Hi, <span class="example-word">can I have</span> a cappuccino and a croissant, please?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Hi, can I have a cappuccino and a croissant, please?')">🔊</button>
+                <span class="portuguese-translation">Oi, pode me ver um cappuccino e um croissant, por favor?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Barista:</span>
+                <span class="english-text">For here or to go?</span>
+                <button class="audio-btn-inline" onclick="playAudio('For here or to go?')">🔊</button>
+                <span class="portuguese-translation">Para aqui ou para levar?</span>
+            </div>
+        </div>
+
+        <!-- 15. Pedindo outra rodada -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">15. Outra Rodada (Another Round)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">Excuse me, <span class="example-word">could we have</span> another round of the same drinks, please?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Excuse me, could we have another round of the same drinks, please?')">🔊</button>
+                <span class="portuguese-translation">Com licença, poderia trazer outra rodada das mesmas bebidas, por favor?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">Coming right up!</span>
+                <button class="audio-btn-inline" onclick="playAudio('Coming right up!')">🔊</button>
+                <span class="portuguese-translation">Saindo agora!</span>
+            </div>
+        </div>
+
+        <!-- 16. Em um Pub -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">16. Em um Pub (At a Pub)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">What beers do you have <span class="example-word">on tap</span>?</span>
+                <button class="audio-btn-inline" onclick="playAudio('What beers do you have on tap?')">🔊</button>
+                <span class="portuguese-translation">Quais cervejas vocês têm na torneira (chope)?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Barman:</span>
+                <span class="english-text">We have a local IPA, a stout, and a pilsner.</span>
+                <button class="audio-btn-inline" onclick="playAudio('We have a local IPA, a stout, and a pilsner.')">🔊</button>
+                <span class="portuguese-translation">Temos uma IPA local, uma stout e uma pilsner.</span>
+            </div>
+        </div>
+
+        <!-- 17. Pedindo Sobremesa -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">17. Pedindo Sobremesa (Ordering Dessert)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">Would you like to see the dessert menu?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Would you like to see the dessert menu?')">🔊</button>
+                <span class="portuguese-translation">Gostariam de ver o menu de sobremesas?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">Yes, please. What do you recommend?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Yes, please. What do you recommend?')">🔊</button>
+                <span class="portuguese-translation">Sim, por favor. O que você recomenda?</span>
+            </div>
+        </div>
+
+        <!-- 18. Pedindo a Conta -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">18. Pedindo a Conta (The Bill)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">Excuse me, <span class="example-word">could we have the bill, please</span>?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Excuse me, could we have the bill, please?')">🔊</button>
+                <span class="portuguese-translation">Com licença, poderia trazer a conta, por favor?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">Of course, I'll bring it right over.</span>
+                <button class="audio-btn-inline" onclick="playAudio('Of course, I\'ll bring it right over.')">🔊</button>
+                <span class="portuguese-translation">Claro, trarei agora mesmo.</span>
+            </div>
+        </div>
+
+        <!-- 19. Dividindo a Conta -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">19. Dividindo a Conta (Splitting)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text"><span class="example-word">Can we split the bill</span> between the four of us?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Can we split the bill between the four of us?')">🔊</button>
+                <span class="portuguese-translation">Podemos dividir a conta entre nós quatro?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">Yes, no problem. I can bring separate bills.</span>
+                <button class="audio-btn-inline" onclick="playAudio('Yes, no problem. I can bring separate bills.')">🔊</button>
+                <span class="portuguese-translation">Sim, sem problemas. Posso trazer contas separadas.</span>
+            </div>
+        </div>
+
+        <!-- 20. Pagando com Cartão -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">20. Pagamento (Payment)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">How will you be paying?</span>
+                <button class="audio-btn-inline" onclick="playAudio('How will you be paying?')">🔊</button>
+                <span class="portuguese-translation">Como será o pagamento?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text"><span class="example-word">By card</span>, please. Do you accept contactless?</span>
+                <button class="audio-btn-inline" onclick="playAudio('By card, please. Do you accept contactless?')">🔊</button>
+                <span class="portuguese-translation">Cartão, por favor. Aceitam aproximação?</span>
+            </div>
+        </div>
+
+        <!-- 21. Gorjeta -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">21. Gorjeta (Tip/Service Charge)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Turista:</span>
+                <span class="english-text">Excuse me, is the <span class="example-word">service charge included</span>?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Excuse me, is the service charge included?')">🔊</button>
+                <span class="portuguese-translation">Com licença, a taxa de serviço está incluída?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">No, it is not, sir.</span>
+                <button class="audio-btn-inline" onclick="playAudio('No, it is not, sir.')">🔊</button>
+                <span class="portuguese-translation">Não, não está, senhor.</span>
+            </div>
+        </div>
+
+        <!-- 22. Pedindo para Levar -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">22. Para Levar (Takeout)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">Could I get this <span class="example-word">to go</span>, please?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Could I get this to go, please?')">🔊</button>
+                <span class="portuguese-translation">Poderia embalar para viagem, por favor?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Atendente:</span>
+                <span class="english-text">Sure, I'll box it up for you.</span>
+                <button class="audio-btn-inline" onclick="playAudio('Sure, I\'ll box it up for you.')">🔊</button>
+                <span class="portuguese-translation">Claro, vou colocar na caixa para você.</span>
+            </div>
+        </div>
+
+        <!-- 23. Banheiro -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">23. Banheiro (Restroom)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">Excuse me, <span class="example-word">where is the restroom</span>?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Excuse me, where is the restroom?')">🔊</button>
+                <span class="portuguese-translation">Com licença, onde fica o banheiro?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">It's just down the hall, to the left.</span>
+                <button class="audio-btn-inline" onclick="playAudio('It\'s just down the hall, to the left.')">🔊</button>
+                <span class="portuguese-translation">Fica logo no corredor, à esquerda.</span>
+            </div>
+        </div>
+
+        <!-- 24. Reclamando do Serviço -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">24. Reclamação (Complaint)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">I'm sorry to bother you, but <span class="example-word">we've been waiting for</span> over 30 minutes to order.</span>
+                <button class="audio-btn-inline" onclick="playAudio('I\'m sorry to bother you, but we\'ve been waiting for over 30 minutes to order.')">🔊</button>
+                <span class="portuguese-translation">Desculpe incomodar, mas estamos esperando há mais de 30 minutos para pedir.</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Gerente:</span>
+                <span class="english-text">I am so sorry about that. I will send a waiter to your table immediately.</span>
+                <button class="audio-btn-inline" onclick="playAudio('I am so sorry about that. I will send a waiter to your table immediately.')">🔊</button>
+                <span class="portuguese-translation">Sinto muitíssimo. Vou enviar um garçom à sua mesa imediatamente.</span>
+            </div>
+        </div>
+
+        <!-- 25. Problema com a Conta -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">25. Erro na Conta (Bill Mistake)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">Excuse me, I think <span class="example-word">there's a mistake on the bill</span>. We didn't order this item.</span>
+                <button class="audio-btn-inline" onclick="playAudio('Excuse me, I think there\'s a mistake on the bill. We didn\'t order this item.')">🔊</button>
+                <span class="portuguese-translation">Com licença, acho que tem um erro na conta. Não pedimos este item.</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">My apologies. Let me correct that for you.</span>
+                <button class="audio-btn-inline" onclick="playAudio('My apologies. Let me correct that for you.')">🔊</button>
+                <span class="portuguese-translation">Minhas desculpas. Vou corrigir isso para você.</span>
+            </div>
+        </div>
+
+        <!-- 26. Wi-Fi -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">26. Wi-Fi</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">Do you have Wi-Fi here? <span class="example-word">What's the password</span>?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Do you have Wi-Fi here? What\'s the password?')">🔊</button>
+                <span class="portuguese-translation">Vocês têm Wi-Fi aqui? Qual é a senha?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Barista:</span>
+                <span class="english-text">Yes, the password is on the little sign on your table.</span>
+                <button class="audio-btn-inline" onclick="playAudio('Yes, the password is on the little sign on your table.')">🔊</button>
+                <span class="portuguese-translation">Sim, a senha está na pequena placa na sua mesa.</span>
+            </div>
+        </div>
+
+        <!-- 27. Menu Infantil -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">27. Menu Infantil (Children's Menu)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">Do you have a <span class="example-word">children's menu</span>?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Do you have a children\'s menu?')">🔊</button>
+                <span class="portuguese-translation">Vocês têm menu infantil?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">We do. I can bring one over for you.</span>
+                <button class="audio-btn-inline" onclick="playAudio('We do. I can bring one over for you.')">🔊</button>
+                <span class="portuguese-translation">Temos. Vou trazer um para você.</span>
+            </div>
+        </div>
+
+        <!-- 28. Saindo -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">28. Saindo (Leaving)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">Thank you, everything was wonderful.</span>
+                <button class="audio-btn-inline" onclick="playAudio('Thank you, everything was wonderful.')">🔊</button>
+                <span class="portuguese-translation">Obrigado, estava tudo maravilhoso.</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Recepcionista:</span>
+                <span class="english-text">We're so glad you enjoyed it. Have a great night!</span>
+                <button class="audio-btn-inline" onclick="playAudio('We\'re so glad you enjoyed it. Have a great night!')">🔊</button>
+                <span class="portuguese-translation">Ficamos felizes que tenha gostado. Tenha uma ótima noite!</span>
+            </div>
+        </div>
+
+        <!-- 29. Happy Hour -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">29. Happy Hour</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">Excuse me, <span class="example-word">are you still doing</span> happy hour?</span>
+                <button class="audio-btn-inline" onclick="playAudio('Excuse me, are you still doing happy hour?')">🔊</button>
+                <span class="portuguese-translation">Com licença, ainda está rolando happy hour?</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Barman:</span>
+                <span class="english-text">Yes, it runs until 7 PM.</span>
+                <button class="audio-btn-inline" onclick="playAudio('Yes, it runs until 7 PM.')">🔊</button>
+                <span class="portuguese-translation">Sim, vai até às 19h.</span>
+            </div>
+        </div>
+
+        <!-- 30. Pedido Incorreto -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">30. Pedido Incorreto (Wrong Order)</span>
+            <div class="dialogue-line">
+                <span class="speaker">Cliente:</span>
+                <span class="english-text">I'm sorry, but I think <span class="example-word">this isn't what I ordered</span>. I ordered the chicken salad.</span>
+                <button class="audio-btn-inline" onclick="playAudio('I\'m sorry, but I think this isn\'t what I ordered. I ordered the chicken salad.')">🔊</button>
+                <span class="portuguese-translation">Desculpe, mas acho que não foi isso que eu pedi. Eu pedi a salada de frango.</span>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Garçom:</span>
+                <span class="english-text">Oh, my sincere apologies. I will correct that immediately.</span>
+                <button class="audio-btn-inline" onclick="playAudio('Oh, my sincere apologies. I will correct that immediately.')">🔊</button>
+                <span class="portuguese-translation">Oh, minhas sinceras desculpas. Vou corrigir isso imediatamente.</span>
+            </div>
+        </div>
+
+        <section id="tarefa-extra" class="extra-task">
+            <h3>Tarefa Extra ✍️</h3>
+            <h4>Translate and Interpret the Text</h4>
+            <p>Read the dialogue below about a couple's anniversary dinner. Pay attention to the different phrases used throughout the evening. Then, try to translate it into Portuguese.</p>
+            <p>
+                <strong>David:</strong> Good evening. We <span class="example-word">have a reservation</span> for two at 7:30 PM under the name David.
+                <br>
+                <strong>Host:</strong> Welcome, Mr. David. Right this way, please. Your table is ready.
+                <br><br>
+                <em>(A few minutes later)</em>
+                <br>
+                <strong>Waiter:</strong> <span class="example-word">Can I get you something to drink</span> to start?
+                <br>
+                <strong>Maria:</strong> Yes, please. I'll have a glass of sparkling water. David, what about you?
+                <br>
+                <strong>David:</strong> I'll have the same. Also, <span class="example-word">what do you recommend</span> from the appetizers?
+                <br>
+                <strong>Waiter:</strong> The calamari is very fresh today.
+                <br>
+                <strong>David:</strong> Perfect. We'll start with the calamari then.
+                <br><br>
+                <em>(After the appetizer)</em>
+                <br>
+                <strong>Waiter:</strong> Are you ready to order your main courses?
+                <br>
+                <strong>Maria:</strong> Almost. I'm trying to decide between the salmon and the steak. A quick question: <span class="example-word">does the sauce for the steak contain</span> any dairy? I'm lactose intolerant.
+                <br>
+                <strong>Waiter:</strong> Let me double-check with the chef... Yes, it does contain cream. The salmon would be a safer choice.
+                <br>
+                <strong>Maria:</strong> Thank you for checking. In that case, <span class="example-word">I'll have the salmon</span>.
+                <br>
+                <strong>David:</strong> And I'll have the steak, medium-rare, please.
+                <br><br>
+                <em>(After the main course)</em>
+                <br>
+                <strong>Maria:</strong> That was absolutely delicious. <span class="example-word">My compliments to the chef!</span>
+                <br>
+                <strong>David:</strong> It really was. Excuse me, <span class="example-word">could we have the bill, please</span>?
+                <br>
+                <strong>Waiter:</strong> Of course. Right away.
+                <br><br>
+                <em>(With the bill)</em>
+                <br>
+                <strong>David:</strong> Everything seems correct. <span class="example-word">Is service included</span>?
+                <br>
+                <strong>Waiter:</strong> No, it is not included.
+                <br>
+                <strong>David:</strong> Okay, thank you. We'll be paying <span class="example-word">by card</span>.
+            </p>
+            <hr>
+            <h4>Quiz</h4>
+            <p>Why did Maria choose the salmon for her main course?</p>
+            <ol class="quiz-options">
+                <li>Because she doesn't like steak.</li>
+                <li>Because the waiter recommended it as the specialty.</li>
+                <li>Because she is a vegetarian.</li>
+                <li>Because the steak sauce contained dairy, which she is intolerant to.</li>
+                <li>Because the salmon was cheaper than the steak.</li>
+            </ol>
+            <details class="gabarito">
+                <summary>Ver Resposta do Quiz</summary>
+                <div class="gabarito-content">
+                    Resposta Correta: <strong>d) Because the steak sauce contained dairy, which she is intolerant to.</strong>
+                </div>
+            </details>
+        </section>
+
+        <section id="conclusao">
+            <h3>Conclusão 🥳</h3>
+            <p>Parabéns por concluir a Aula 43! Você praticou o uso de diversos tempos verbais e vocabulário em contextos de conversas reais em restaurantes, cafés e bares. A habilidade de entender e participar desses diálogos é um dos aspectos mais úteis do aprendizado de um idioma.</p>
+            <p>Continue praticando a escuta e a fala sempre que puder. Quanto mais você se expuser e usar o inglês, mais natural e fluente se tornará.</p>
+            <p>Na Aula 44: "Teste Seus Conhecimentos (Quiz Final e Fixação)", vamos fazer uma grande revisão e um quiz para você testar tudo o que aprendeu ao longo do curso. Prepare-se para o desafio final! Até lá!</p>
+        </section>
+
+        <!-- Botão Navegação Rodapé -->
+        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
+    </div>
+
+    <!-- SCRIPT DE ÁUDIO OTIMIZADO -->
+    <script>
+        let voices = [];
+        
+        function loadVoices() {
+            voices = window.speechSynthesis.getVoices();
+        }
+
+        loadVoices();
+
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US'; // Define idioma base
+                utterance.rate = 0.85; // Velocidade um pouco mais lenta para aprendizado
+
+                if (voices.length === 0) voices = window.speechSynthesis.getVoices();
+
+                // Estratégia de seleção de voz para evitar "sotaque do sistema"
+                // 1. Tenta voz específica "Google US English" (Android) ou "Samantha" (iOS) ou "Premium"
+                // 2. Tenta qualquer voz 'en-US' que não seja localService (geralmente melhores)
+                // 3. Tenta qualquer voz 'en-US'
+                // 4. Tenta qualquer voz que comece com 'en'
+                
+                let targetVoice = voices.find(voice => 
+                    (voice.name.includes('Google') && voice.lang === 'en-US') || 
+                    (voice.name.includes('Premium') && voice.lang === 'en-US') || 
+                    (voice.name.includes('Samantha') && voice.lang === 'en-US')
+                );
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'en-US' && !voice.localService);
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'en-US');
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang.startsWith('en'));
+                }
+
+                if (targetVoice) {
+                    utterance.voice = targetVoice;
+                    // Força o idioma da voz encontrada para garantir
+                    utterance.lang = targetVoice.lang; 
+                }
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Desculpe, seu navegador não suporta a reprodução de áudio.");
+            }
+        }
+    </script>
+</body>
+</html>
