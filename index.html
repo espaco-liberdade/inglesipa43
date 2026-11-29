@@ -3,839 +3,2301 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Aula 43: Conversas da Vida Real - Em Restaurantes, Cafés e Bares</title>
+    <title>Aula 43: Conversas da Vida Real – Em Restaurantes, Cafés e Bares | Método IPA</title>
+
+    <!-- Fontes do Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
     <style>
-        /* --- RESET E BASE --- */
-        * { box-sizing: border-box; }
+        /* --- VARIÁVEIS E BASE --- */
+        :root {
+            --navy: #20344b;
+            --blue: #2980b9;
+            --teal: #16a085;
+            --purple: #8e44ad;
+            --amber: #d35400;
+            --crimson: #c0392b;
+            --gold-bg: #fffbeb;
+            --gold-border: #f59e0b;
+            --ink: #243140;
+            --muted: #64748b;
+            --line: #e2e8f0;
+            --bg: #edf2f7;
+            --paper: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* Travamento real de rolagem durante a escrita/desenho no celular e tablet */
+        html.drawing-locked,
+        body.drawing-locked {
+            overflow: hidden !important;
+            overscroll-behavior: none !important;
+            touch-action: none !important;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            background-color: #f0f2f5;
-            color: #333;
+            background-color: var(--bg);
+            color: var(--ink);
             -webkit-font-smoothing: antialiased;
+            padding: 20px 10px 120px 10px;
         }
 
         .container {
-            max-width: 800px;
+            position: relative;
+            max-width: 1060px;
             margin: 0 auto;
-            background: #fff;
-            padding: 20px 15px;
-            min-height: 100vh;
-            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            background: var(--paper);
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 24px rgba(32, 52, 75, 0.09);
+            overflow: visible;
+        }
+
+        /* --- CAMADA VETORIAL DE DESENHO (CANETA / FORMAS / CARIMBOS SOBRE O LIVRO) --- */
+        #drawLayer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 40;
+            pointer-events: none;
+            overflow: visible;
+            border-radius: 14px;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        #drawLayer.active-pen {
+            pointer-events: auto;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        #drawLayer.active-stamp {
+            pointer-events: auto;
+            touch-action: none;
+            cursor: copy;
+        }
+
+        #drawLayer.active-eraser {
+            pointer-events: auto;
+            touch-action: none;
+            cursor: cell;
+        }
+
+        #drawLayer.hidden-strokes {
+            opacity: 0;
+        }
+
+        .stroke-highlighter {
+            mix-blend-mode: multiply;
+        }
+
+        /* --- BANNER DO MÓDULO 8 --- */
+        .module-welcome {
+            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+            color: #ffffff;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(192, 57, 43, 0.22);
+            page-break-inside: avoid;
+        }
+        .module-welcome h2 {
+            color: #ffffff;
+            margin: 0 0 6px 0;
+            border: none;
+            padding: 0;
+            font-size: 1.4rem;
+        }
+        .module-welcome p {
+            color: #fff5f5;
+            margin: 0;
+            font-size: 0.95rem;
         }
 
         /* --- TIPOGRAFIA --- */
         h1 {
-            color: #2c3e50;
+            color: var(--navy);
             text-align: center;
-            font-size: 1.5rem;
-            margin-bottom: 25px;
+            font-size: 1.85rem;
+            margin-bottom: 18px;
             padding-bottom: 15px;
-            border-bottom: 3px solid #3498db;
+            border-bottom: 3px solid var(--blue);
             line-height: 1.3;
         }
-        
-        h2, h3, h4 { color: #2c3e50; margin-top: 25px; }
-        h3 { color: #34495e; font-size: 1.25rem; border-left: 4px solid #3498db; padding-left: 10px; }
-        h4 { color: #c0392b; font-size: 1.1rem; margin-bottom: 10px; }
-        
-        p, li { font-size: 1rem; margin-bottom: 10px; }
-        
-        .emoji-large { font-size: 1.5rem; }
-        .emoji-small { font-size: 1.2rem; }
 
-        /* --- DESTAQUES E CAIXAS --- */
-        .theme-intro, .nota-gramatical, .nota-dica, .secao-exercicios, .extra-task {
-            padding: 15px;
-            margin: 15px 0;
+        .subtitle {
+            display: block;
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        h2 {
+            color: var(--navy);
+            margin-top: 36px;
+            margin-bottom: 14px;
+            font-size: 1.45rem;
+            border-bottom: 2px solid #ebf5fb;
+            padding-bottom: 8px;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            color: #1f618d;
+            font-size: 1.22rem;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--blue);
+            padding-left: 12px;
+            page-break-after: avoid;
+        }
+
+        h4 {
+            color: #c0392b;
+            font-size: 1.05rem;
+            margin: 16px 0 10px 0;
+        }
+
+        p, li { font-size: 0.98rem; margin-bottom: 10px; color: #374151; }
+        ul, ol { padding-left: 22px; margin-bottom: 14px; }
+
+        .emoji-large { font-size: 1.35rem; }
+        .emoji-small { font-size: 1.15rem; }
+
+        /* --- BARRAS DE AÇÃO (TOPO, FERRAMENTAS E RODAPÉ) --- */
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 45;
+        }
+
+        .nav-btn, .pdf-btn {
+            flex: 1;
+            min-width: 220px;
+            border: none;
             border-radius: 8px;
-            border-left: 5px solid transparent;
+            padding: 13px 16px;
+            font-weight: 700;
+            font-size: 0.96rem;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+            font-family: 'Inter', sans-serif;
+            text-decoration: none;
+            text-align: center;
         }
+        .nav-btn:hover, .pdf-btn:hover { opacity: 0.92; }
+        .nav-btn:active, .pdf-btn:active { transform: scale(0.99); }
+        .nav-btn { background-color: var(--navy); color: #fff; }
+        .pdf-btn { background-color: var(--teal); color: #fff; }
 
-        .theme-intro { background-color: #eaf2f8; border-left-color: #3498db; }
-        .nota-gramatical { background-color: #ecf0f1; border-left-color: #f39c12; }
-        .nota-dica { background-color: #e8f6f3; border-left-color: #16a085; }
-        .extra-task { background-color: #f5eef8; border-left-color: #9b59b6; }
-        .secao-exercicios { background-color: #fff8e1; border-left-color: #f39c12; }
-
-        .example-word { color: #2980b9; font-weight: 700; }
-        
-        /* --- ESTILOS DE DIÁLOGO (CARDS) --- */
-        .dialogue-card {
-            background: white;
-            border: 1px solid #e0e0e0;
+        .notes-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            border: 1px solid var(--line);
             border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
-            border-left: 4px solid #3498db;
+            padding: 12px 15px;
+            margin: 16px 0 22px 0;
+            position: relative;
+            z-index: 45;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
         }
+
+        .notes-toolbar-status {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-right: auto;
+        }
+
+        .toolbar-btn {
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: var(--navy);
+            border-radius: 7px;
+            padding: 7px 12px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.15s;
+        }
+        .toolbar-btn:hover { background: #ebf5fb; border-color: var(--blue); color: var(--blue); }
+        .toolbar-btn.danger:hover { background: #fef2f2; border-color: #ef4444; color: #dc2626; }
+        .toolbar-btn.pen-cta {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
+            border-color: #1d4ed8;
+        }
+        .toolbar-btn.pen-cta:hover { background: #1e40af; color: #fff; }
+
+        /* --- BALÃO FLUTUANTE INTELIGENTE (ACIONA CANETA + TRAVA TELA / DESTRAVA TELA) --- */
+        .pen-fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 120;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            padding: 13px 20px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.94rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.42);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.15s, background 0.2s, top 0.2s, bottom 0.2s;
+            touch-action: manipulation;
+        }
+        .pen-fab:hover { transform: translateY(-2px); }
+
+        .pen-fab.is-locked-mode {
+            top: 14px;
+            bottom: auto;
+            right: 14px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.48);
+            border-color: #a7f3d0;
+            animation: gentlePulse 2.2s infinite;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45); }
+            50% { box-shadow: 0 6px 28px rgba(16, 185, 129, 0.78); }
+        }
+
+        /* --- PAINEL FLUTUANTE DE FERRAMENTAS (CANETA, FORMAS E CARIMBOS) --- */
+        .pen-dock {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 110;
+            background: rgba(15, 23, 42, 0.96);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            padding: 10px 12px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+            display: none;
+            flex-direction: column;
+            gap: 7px;
+            width: min(97vw, 860px);
+            backdrop-filter: blur(10px);
+            touch-action: manipulation;
+        }
+        .pen-dock.open { display: flex; }
+
+        .pen-dock-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .pen-mode-banner {
+            font-size: 0.78rem;
+            color: #fde68a;
+            text-align: center;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .dock-btn {
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.09);
+            color: #f8fafc;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .dock-btn:hover { background: rgba(255,255,255,0.2); }
+        .dock-btn.active {
+            background: #2563eb;
+            border-color: #60a5fa;
+            color: #fff;
+            box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.38);
+        }
+        .dock-btn.active-hl {
+            background: #ca8a04;
+            border-color: #fde047;
+            color: #fff;
+        }
+        .dock-btn.active-shape {
+            background: #7c3aed;
+            border-color: #c4b5fd;
+            color: #fff;
+            box-shadow: 0 0 0 2px rgba(196, 181, 253, 0.35);
+        }
+        .dock-btn.active-stamp {
+            background: #0d9488;
+            border-color: #5eead4;
+            color: #fff;
+            box-shadow: 0 0 0 2px rgba(94, 234, 212, 0.35);
+        }
+        .dock-btn.active-er {
+            background: #dc2626;
+            border-color: #fca5a5;
+            color: #fff;
+        }
+        .dock-btn.exit-btn {
+            background: #10b981;
+            border-color: #6ee7b7;
+            color: #052e16;
+        }
+        .dock-btn.exit-btn:hover { background: #34d399; }
+
+        .color-swatch {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.45);
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.15s;
+        }
+        .color-swatch:hover { transform: scale(1.12); }
+        .color-swatch.selected {
+            border: 3px solid #fff;
+            transform: scale(1.18);
+            box-shadow: 0 0 0 2px #3b82f6;
+        }
+
+        .size-pill {
+            border: 1px solid rgba(255,255,255,0.22);
+            background: rgba(255,255,255,0.08);
+            color: #e2e8f0;
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .size-pill.selected { background: #fff; color: #0f172a; }
+
+        .dock-divider {
+            width: 1px;
+            height: 22px;
+            background: rgba(255,255,255,0.2);
+            margin: 0 2px;
+        }
+
+        /* CONFIRMAÇÃO INLINE (SEM ALERT/CONFIRM) */
+        .inline-confirm {
+            display: none;
+            width: 100%;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-top: 6px;
+            font-size: 0.88rem;
+            color: #991b1b;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .inline-confirm.show { display: flex; }
+        .confirm-yes {
+            background: #dc2626;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.83rem;
+        }
+        .confirm-no {
+            background: #fff;
+            color: #374151;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.83rem;
+        }
+
+        .toast-banner {
+            display: none;
+            background: #e8f8f5;
+            border: 1px solid #a3e4d7;
+            color: #0e6251;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin: 10px 0;
+            text-align: center;
+            position: relative;
+            z-index: 45;
+        }
+        .toast-banner.show { display: block; }
+
+        /* --- CAIXAS DE DESTAQUE --- */
+        .theme-intro, .nota-gramatical, .nota-dica, .extra-task {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid transparent;
+            page-break-inside: avoid;
+        }
+
+        .theme-intro { background-color: #ebf5fb; border-left-color: var(--blue); }
+        .nota-gramatical { background-color: #fef9e7; border-left-color: #f39c12; }
+        .nota-dica { background-color: #e8f8f5; border-left-color: var(--teal); }
+        .extra-task { background-color: #f5eef8; border-left-color: var(--purple); page-break-inside: auto; }
+
+        .example-word {
+            color: var(--blue);
+            font-weight: 700;
+            background: #eaf4fc;
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        /* --- BARRA DE PESQUISA E FILTROS DE CATEGORIA --- */
+        .search-box { margin: 14px 0 12px 0; }
+        .search-input {
+            width: 100%;
+            padding: 11px 15px;
+            font-size: 0.96rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s;
+        }
+        .search-input:focus { outline: none; border-color: var(--blue); }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 42;
+        }
+        .filter-pill {
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--navy);
+            border-radius: 999px;
+            padding: 6px 13px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.15s;
+        }
+        .filter-pill:hover { border-color: var(--blue); color: var(--blue); }
+        .filter-pill.active {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: #fff;
+        }
+
+        /* --- GRID DE MINI-DIÁLOGOS (30 CARDS) --- */
+        .dialogues-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .dialogue-card {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-left: 5px solid var(--blue);
+            border-radius: 10px;
+            padding: 15px 16px;
+            box-shadow: 0 2px 8px rgba(32, 52, 75, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            page-break-inside: avoid;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .dialogue-card:hover {
+            box-shadow: 0 4px 14px rgba(32, 52, 75, 0.09);
+        }
+        .dialogue-card.cat-cafe { border-left-color: #d35400; }
+        .dialogue-card.cat-problema { border-left-color: #c0392b; }
+        .dialogue-card.cat-conta { border-left-color: #16a085; }
+
+        .dialogue-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .dialogue-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .num-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--blue);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.76rem;
+            min-width: 28px;
+            height: 24px;
+            padding: 0 7px;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+        .dialogue-card.cat-cafe .num-badge { background: #d35400; }
+        .dialogue-card.cat-problema .num-badge { background: #c0392b; }
+        .dialogue-card.cat-conta .num-badge { background: #16a085; }
 
         .dialogue-title {
-            font-weight: 700;
-            color: #2c3e50;
-            margin-bottom: 10px;
-            font-size: 1.05rem;
-            display: block;
-            border-bottom: 1px dashed #eee;
-            padding-bottom: 5px;
+            font-weight: 800;
+            color: var(--navy);
+            font-size: 0.98rem;
+            line-height: 1.3;
         }
 
+        .play-pair-btn {
+            border: 1px solid #bfdbfe;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-radius: 7px;
+            padding: 4px 10px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+        .play-pair-btn:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+        .play-pair-btn.playing { background: #dc2626; color: #fff; border-color: #dc2626; }
+
         .dialogue-line {
-            margin-bottom: 10px;
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 9px 11px;
+            border: 1px solid #edf2f7;
+        }
+        .dialogue-line.reply {
+            background: #f0fdf4;
+            border-color: #dcfce7;
+        }
+
+        .speaker-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 3px;
         }
 
         .speaker {
-            font-weight: 600;
-            color: #e67e22;
-            font-size: 0.9rem;
-            margin-right: 5px;
-            display: block;
+            font-weight: 800;
+            color: #c2410c;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .dialogue-line.reply .speaker {
+            color: #0f766e;
         }
 
         .english-text {
-            color: #333;
-            font-weight: 500;
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 0.96rem;
+            line-height: 1.45;
         }
 
         .portuguese-translation {
             display: block;
-            font-size: 0.9rem;
-            color: #7f8c8d;
+            font-size: 0.86rem;
+            color: var(--muted);
             font-style: italic;
-            margin-top: 2px;
+            margin-top: 3px;
         }
 
-        /* --- BOTÃO DE NAVEGAÇÃO --- */
-        .nav-btn {
+        /* --- BOTÕES DE ÁUDIO --- */
+        .audio-btn-inline {
+            background: #eef6fc;
+            border: 1px solid #cce3f6;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.9rem;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.1s, background-color 0.2s;
+        }
+        .audio-btn-inline:hover { background: var(--blue); color: #fff; }
+        .audio-btn-inline:active { transform: scale(0.9); }
+
+        .audio-btn-pill {
+            background: #ebf5fb;
+            border: 1px solid #93c5fd;
+            color: #1d4ed8;
+            border-radius: 8px;
+            padding: 7px 13px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.15s;
+        }
+        .audio-btn-pill:hover { background: var(--blue); color: #fff; }
+        .audio-btn-pill.stop { background: #dc2626; border-color: #dc2626; color: #fff; }
+
+        /* --- TAREFA EXTRA: DIÁLOGO DE ANIVERSÁRIO + QUIZ INTERATIVO --- */
+        .story-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #e9d5ff;
+            margin: 14px 0 20px 0;
+        }
+
+        .story-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f3e8ff;
+        }
+
+        .scene-divider {
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #7c3aed;
+            background: #f5f3ff;
+            border-radius: 999px;
+            padding: 3px 12px;
+            margin: 12px auto;
+            display: table;
+        }
+
+        .story-turn {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 7px 10px;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            background: #fafaf9;
+            border-left: 3px solid #cbd5e1;
+        }
+        .story-turn.sp-david { border-left-color: #2563eb; background: #f8fbff; }
+        .story-turn.sp-maria { border-left-color: #9333ea; background: #fdfaff; }
+        .story-turn.sp-staff { border-left-color: #0d9488; background: #f4fdfb; }
+
+        .quiz-container {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 14px;
+            page-break-inside: avoid;
+        }
+
+        .quiz-question { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #eee; }
+        .quiz-question:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .quiz-btn {
             display: block;
             width: 100%;
-            background-color: #34495e;
-            color: white;
-            text-align: center;
-            padding: 12px;
-            margin: 10px 0;
-            text-decoration: none;
+            text-align: left;
+            padding: 11px 14px;
+            margin: 7px 0;
+            border: 2px solid #e2e8f0;
+            background-color: #f8fafc;
             border-radius: 8px;
-            font-weight: bold;
-            border: none;
+            font-size: 0.94rem;
             cursor: pointer;
-            transition: background-color 0.3s;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            color: var(--ink);
         }
-        .nav-btn:hover { background-color: #2c3e50; }
-
-        /* --- BOTÃO DE ÁUDIO --- */
-        .audio-btn-inline {
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 1.2rem;
-            vertical-align: middle;
-            margin-left: 5px;
-            padding: 0 5px;
+        .quiz-btn:hover:not(:disabled) { border-color: var(--purple); background-color: #faf5ff; }
+        .quiz-btn.correct { background-color: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+        .quiz-btn.incorrect { background-color: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+        .quiz-feedback {
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: none;
         }
 
-        /* --- GABARITO (DETAILS/SUMMARY) --- */
-        details.gabarito {
-            margin-top: 20px;
-            background: #f8f9fa;
-            border: 1px solid #ddd;
+        /* --- BLOCO DE OBSERVAÇÕES DO ALUNO (AUTO-SAVE) --- */
+        .obs-box {
+            margin: 18px 0 28px 0;
+            background: var(--gold-bg);
+            border: 1px solid #fde68a;
+            border-left: 5px solid var(--gold-border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            page-break-inside: avoid;
+        }
+
+        .obs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .obs-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #92400e;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .obs-save-badge {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #0f766e;
+            background: #ccfbf1;
+            padding: 2px 8px;
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .obs-save-badge.visible { opacity: 1; }
+
+        .obs-textarea {
+            width: 100%;
+            min-height: 76px;
+            resize: vertical;
+            padding: 10px 12px;
+            border: 1px solid #fcd34d;
             border-radius: 8px;
-            padding: 10px;
-        }
-        
-        details.gabarito summary {
-            font-weight: bold;
-            cursor: pointer;
-            color: #2c3e50;
-            padding: 10px;
-            list-style: none;
-        }
-        
-        details.gabarito summary::after { content: " 👇"; }
-        details.gabarito[open] summary::after { content: " 👆"; }
-
-        .gabarito-content {
-            padding: 15px;
-            border-top: 1px solid #ddd;
-            color: #555;
-            font-size: 0.95rem;
-            line-height: 1.8;
+            background: #ffffff;
+            color: #1f2937;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.93rem;
+            line-height: 1.5;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        .quiz-options {
-            list-style-type: lower-alpha;
-            padding-left: 20px;
+        .obs-textarea:focus {
+            outline: none;
+            border-color: #d97706;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+        }
+
+        .obs-textarea::placeholder { color: #9ca3af; font-style: italic; }
+
+        .obs-print-mirror {
+            display: none;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 9.2pt;
+            color: #1f2937;
+            background: #ffffff;
+            border: 1px dashed #d97706;
+            border-radius: 6px;
+            padding: 8px 10px;
+            line-height: 1.45;
+        }
+
+        /* --- RESPONSIVIDADE MOBILE --- */
+        @media (max-width: 720px) {
+            body { padding: 10px 6px 140px 6px; }
+            .container { padding: 16px 14px; border-radius: 10px; }
+            h1 { font-size: 1.4rem; }
+            h2 { font-size: 1.25rem; }
+            h3 { font-size: 1.1rem; }
+            .dialogues-grid { grid-template-columns: 1fr; }
+            .pen-fab { bottom: 14px; right: 14px; padding: 10px 15px; font-size: 0.85rem; }
+            .pen-dock { padding: 8px 8px; gap: 6px; }
+            .dock-btn { padding: 6px 8px; font-size: 0.74rem; }
+        }
+
+        /* --- IMPRESSÃO A4 EM PDF (COM AS OBSERVAÇÕES, FORMAS E CARIMBOS!) --- */
+        @page { size: A4 portrait; margin: 10mm; }
+        @media print {
+            html, body { overflow: visible !important; background-color: #fff; padding: 0; font-size: 9pt; }
+            .container { box-shadow: none; max-width: 100%; padding: 0; border-radius: 0; }
+            .top-actions, .notes-toolbar, .pen-fab, .pen-dock, .audio-btn-inline, .audio-btn-pill, .play-pair-btn, .search-box, .filter-pills, .obs-save-badge, .toast-banner {
+                display: none !important;
+            }
+            .obs-textarea { display: none !important; }
+            .obs-box.empty-note { display: none !important; }
+            .obs-box.has-note { display: block !important; background: #fffbeb !important; border: 1px solid #f59e0b !important; padding: 8px 10px; margin: 8px 0 14px 0; }
+            .obs-box.has-note .obs-print-mirror { display: block !important; }
+            .dialogues-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .dialogue-card { padding: 8px 10px; gap: 6px; }
+            .dialogue-line { padding: 5px 7px; }
+            .english-text { font-size: 8.5pt; }
+            .portuguese-translation { font-size: 7.8pt; }
+            .module-welcome, .theme-intro, .nota-dica, .dialogue-card, .story-turn, .quiz-container {
+                page-break-inside: avoid;
+            }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
         }
     </style>
 </head>
 <body>
+    <!-- BALÃO FLUTUANTE INTELIGENTE: ATIVA A CANETA (TRAVANDO A TELA) / DESTRAVA A TELA -->
+    <button id="penFab" class="pen-fab" onclick="togglePenMode()" title="Ativar ou sair do modo de desenho (trava a tela para não rolar no celular/tablet)">
+        ✏️ Caneta / Formas
+    </button>
 
-    <div class="container">
-        <!-- Botão Navegação Topo -->
-        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
-
-        <h1>Aula 43: Conversas da Vida Real - Em Restaurantes, Cafés e Bares <span class="emoji-large">🍽️☕🍻</span></h1>
-
-        <div class="theme-intro">
-            <p>Bem-vindo(a) à Aula 43! <span class="emoji-small">🎉</span></p>
-            <p><strong>Objetivo:</strong> Nesta aula, vamos praticar a compreensão e o uso do inglês em <strong>situações reais</strong> através de 30 mini-diálogos. O foco é ver como a gramática e o vocabulário que aprendemos se aplicam em conversas sobre <strong>fazer pedidos, interagir com garçons, resolver problemas e socializar em restaurantes, cafés e pubs</strong>. Aproveite para praticar sua escuta e fala!</p>
+    <!-- PAINEL FLUTUANTE COMPLETO: CANETA, MARCA-TEXTO, FORMAS GEOMÉTRICAS E CARIMBOS -->
+    <div id="penDock" class="pen-dock" role="toolbar" aria-label="Ferramentas de desenho, formas e carimbos sobre a aula">
+        <div id="penModeBanner" class="pen-mode-banner">
+            🔒 Tela TRAVADA para desenhar — Sem rolagem acidental no celular/tablet! Clique em "🔓 Destravar Tela" (ou ESC) para voltar a rolar.
         </div>
 
-        <h2>43.1 Mini-Diálogos: Situações Gastronômicas</h2>
-        <p>Toque no ícone de áudio 🔊 para ouvir a frase em inglês.</p>
-
-        <!-- 1. Fazer uma Reserva -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">1. Fazer uma Reserva (Booking a Table)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">Hello, I'd like to <span class="example-word">make a reservation</span> for two people for tonight at 8 PM, please.</span>
-                <button class="audio-btn-inline" onclick="playAudio('Hello, I\'d like to make a reservation for two people for tonight at 8 PM, please.')">🔊</button>
-                <span class="portuguese-translation">Olá, gostaria de fazer uma reserva para duas pessoas para hoje às 20h, por favor.</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Recepcionista:</span>
-                <span class="english-text">Certainly. Under what name?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Certainly. Under what name?')">🔊</button>
-                <span class="portuguese-translation">Certamente. Em que nome?</span>
-            </div>
+        <!-- LINHA 1: ESCRITA, FORMAS GEOMÉTRICAS E CARIMBOS PRONTOS -->
+        <div class="pen-dock-row">
+            <button id="tool-pen" class="dock-btn active" onclick="setDrawTool('pen')" title="Desenho livre">✏️ Caneta</button>
+            <button id="tool-highlighter" class="dock-btn" onclick="setDrawTool('highlighter')" title="Marca-texto translúcido">🖍️ Grifar</button>
+            <span class="dock-divider"></span>
+            <button id="tool-rect" class="dock-btn" onclick="setDrawTool('rect')" title="Arraste para desenhar um retângulo">▭ Retângulo</button>
+            <button id="tool-ellipse" class="dock-btn" onclick="setDrawTool('ellipse')" title="Arraste para circular uma palavra ou frase">◯ Círculo</button>
+            <button id="tool-arrow" class="dock-btn" onclick="setDrawTool('arrow')" title="Arraste para apontar com uma seta fina">↗ Seta</button>
+            <span class="dock-divider"></span>
+            <button id="tool-stamp-question" class="dock-btn" onclick="setDrawTool('stamp-question')" title="Toque no texto para carimbar uma interrogação">❓</button>
+            <button id="tool-stamp-x" class="dock-btn" onclick="setDrawTool('stamp-x')" title="Toque no texto para carimbar um X">✖️</button>
+            <button id="tool-stamp-check" class="dock-btn" onclick="setDrawTool('stamp-check')" title="Toque no texto para carimbar um visto de correto">✔️</button>
+            <span class="dock-divider"></span>
+            <button id="tool-eraser" class="dock-btn" onclick="setDrawTool('eraser')" title="Toque ou arraste sobre qualquer desenho/forma para apagar">🧹 Borracha</button>
         </div>
 
-        <!-- 2. Chegando ao Restaurante -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">2. Chegando ao Restaurante (Arriving)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">Hi, we have a reservation for two <span class="example-word">under the name</span> Silva.</span>
-                <button class="audio-btn-inline" onclick="playAudio('Hi, we have a reservation for two under the name Silva.')">🔊</button>
-                <span class="portuguese-translation">Oi, temos uma reserva para dois em nome de Silva.</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Recepcionista:</span>
-                <span class="english-text">Perfect. Right this way, please.</span>
-                <button class="audio-btn-inline" onclick="playAudio('Perfect. Right this way, please.')">🔊</button>
-                <span class="portuguese-translation">Perfeito. Por aqui, por favor.</span>
-            </div>
+        <!-- LINHA 2: CORES, ESPESSURA E AÇÕES -->
+        <div class="pen-dock-row">
+            <button class="color-swatch selected" data-color="#e11d48" style="background:#e11d48;" onclick="setDrawColor('#e11d48', this)" title="Vermelho"></button>
+            <button class="color-swatch" data-color="#2563eb" style="background:#2563eb;" onclick="setDrawColor('#2563eb', this)" title="Azul"></button>
+            <button class="color-swatch" data-color="#16a34a" style="background:#16a34a;" onclick="setDrawColor('#16a34a', this)" title="Verde"></button>
+            <button class="color-swatch" data-color="#facc15" style="background:#facc15;" onclick="setDrawColor('#facc15', this)" title="Amarelo"></button>
+            <button class="color-swatch" data-color="#9333ea" style="background:#9333ea;" onclick="setDrawColor('#9333ea', this)" title="Roxo"></button>
+            <button class="color-swatch" data-color="#1e293b" style="background:#1e293b;" onclick="setDrawColor('#1e293b', this)" title="Preto"></button>
+
+            <span class="dock-divider"></span>
+
+            <button class="size-pill" data-size="2.5" onclick="setPenSize(2.5, this)">Fina</button>
+            <button class="size-pill selected" data-size="4" onclick="setPenSize(4, this)">Média</button>
+            <button class="size-pill" data-size="7" onclick="setPenSize(7, this)">Grossa</button>
+
+            <span class="dock-divider"></span>
+
+            <button class="dock-btn" onclick="undoLastStroke()" title="Desfazer último traço ou forma">↩️ Desfazer</button>
+            <button id="toggleVisBtn" class="dock-btn" onclick="toggleDrawingsVisibility()">👁️ Ocultar</button>
+            <button class="dock-btn" onclick="showClearDrawConfirm()">🗑️ Limpar</button>
+            <button class="dock-btn exit-btn" onclick="closePenDock()">🔓 Destravar Tela</button>
         </div>
 
-        <!-- 3. Pedindo Bebidas -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">3. Pedindo Bebidas (Ordering Drinks)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">Can I get you something to drink?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Can I get you something to drink?')">🔊</button>
-                <span class="portuguese-translation">Aceitam algo para beber?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">Yes, I'll have a glass of red wine, please. And just some water for my friend.</span>
-                <button class="audio-btn-inline" onclick="playAudio('Yes, I\'ll have a glass of red wine, please. And just some water for my friend.')">🔊</button>
-                <span class="portuguese-translation">Sim, vou querer uma taça de vinho tinto, por favor. E apenas água para meu amigo.</span>
+        <div id="clearDrawConfirm" class="inline-confirm" style="margin-top:2px;">
+            <span><strong>Apagar todos os desenhos e formas?</strong> Suas observações escritas serão mantidas.</span>
+            <div style="display:flex; gap:8px;">
+                <button class="confirm-yes" onclick="confirmClearDrawings()">Sim, apagar desenhos</button>
+                <button class="confirm-no" onclick="hideClearDrawConfirm()">Cancelar</button>
             </div>
         </div>
-
-        <!-- 4. Pedindo Recomendações -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">4. Pedindo Recomendações (Recommendations)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">Everything looks so good. <span class="example-word">What do you recommend</span>?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Everything looks so good. What do you recommend?')">🔊</button>
-                <span class="portuguese-translation">Tudo parece tão bom. O que você recomenda?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">The lasagna is our specialty. It's very popular.</span>
-                <button class="audio-btn-inline" onclick="playAudio('The lasagna is our specialty. It\'s very popular.')">🔊</button>
-                <span class="portuguese-translation">A lasanha é nossa especialidade. É muito popular.</span>
-            </div>
-        </div>
-
-        <!-- 5. Pedindo uma Entrada -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">5. Pedindo uma Entrada (Ordering Appetizer)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">We'd like to start with the bruschetta, please.</span>
-                <button class="audio-btn-inline" onclick="playAudio('We\'d like to start with the bruschetta, please.')">🔊</button>
-                <span class="portuguese-translation">Gostaríamos de começar com a bruschetta, por favor.</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">Excellent choice. I'll bring that right out.</span>
-                <button class="audio-btn-inline" onclick="playAudio('Excellent choice. I\'ll bring that right out.')">🔊</button>
-                <span class="portuguese-translation">Excelente escolha. Trarei em breve.</span>
-            </div>
-        </div>
-
-        <!-- 6. Pedindo o Prato Principal -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">6. Pedindo o Prato Principal (Main Course)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">Are you ready to order your main course?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Are you ready to order your main course?')">🔊</button>
-                <span class="portuguese-translation">Estão prontos para pedir o prato principal?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">Yes, <span class="example-word">I'll have</span> the salmon, and she will have the carbonara pasta.</span>
-                <button class="audio-btn-inline" onclick="playAudio('Yes, I\'ll have the salmon, and she will have the carbonara pasta.')">🔊</button>
-                <span class="portuguese-translation">Sim, eu vou querer o salmão, e ela vai querer o macarrão à carbonara.</span>
-            </div>
-        </div>
-
-        <!-- 7. Lidando com Alergias -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">7. Lidando com Alergias (Allergies)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">Excuse me, I'm allergic to nuts. <span class="example-word">Does this dish contain</span> any nuts?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Excuse me, I\'m allergic to nuts. Does this dish contain any nuts?')">🔊</button>
-                <span class="portuguese-translation">Com licença, sou alérgico a nozes. Este prato contém nozes?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">Let me check with the chef for you.</span>
-                <button class="audio-btn-inline" onclick="playAudio('Let me check with the chef for you.')">🔊</button>
-                <span class="portuguese-translation">Deixe-me verificar com o chef para você.</span>
-            </div>
-        </div>
-
-        <!-- 8. Fazendo um Pedido Especial -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">8. Pedido Especial (Special Request)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text"><span class="example-word">Could I have</span> the salad without onions, please?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Could I have the salad without onions, please?')">🔊</button>
-                <span class="portuguese-translation">Poderia trazer a salada sem cebola, por favor?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">Of course. No problem at all.</span>
-                <button class="audio-btn-inline" onclick="playAudio('Of course. No problem at all.')">🔊</button>
-                <span class="portuguese-translation">Claro. Sem problemas.</span>
-            </div>
-        </div>
-
-        <!-- 9. Verificando o Pedido -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">9. Verificando o Pedido (Checking Order)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">Excuse me, we've been waiting for a while. <span class="example-word">Is our food coming soon</span>?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Excuse me, we\'ve been waiting for a while. Is our food coming soon?')">🔊</button>
-                <span class="portuguese-translation">Com licença, estamos esperando há um tempo. Nossa comida vem logo?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">I'm very sorry for the delay. I'll check on it right now.</span>
-                <button class="audio-btn-inline" onclick="playAudio('I\'m very sorry for the delay. I\'ll check on it right now.')">🔊</button>
-                <span class="portuguese-translation">Sinto muito pela demora. Vou verificar agora mesmo.</span>
-            </div>
-        </div>
-
-        <!-- 10. Problema com a Comida -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">10. Problema com a Comida (Food Problem)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">I'm sorry, but <span class="example-word">my steak is cold</span>. Could you please heat it up?</span>
-                <button class="audio-btn-inline" onclick="playAudio('I\'m sorry, but my steak is cold. Could you please heat it up?')">🔊</button>
-                <span class="portuguese-translation">Desculpe, mas meu bife está frio. Poderia esquentar, por favor?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">I do apologize. I'll take it back to the kitchen immediately.</span>
-                <button class="audio-btn-inline" onclick="playAudio('I do apologize. I\'ll take it back to the kitchen immediately.')">🔊</button>
-                <span class="portuguese-translation">Peço desculpas. Levarei de volta para a cozinha imediatamente.</span>
-            </div>
-        </div>
-
-        <!-- 11. Elogiando a Comida -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">11. Elogiando (Compliments)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">This is delicious! My compliments to the chef.</span>
-                <button class="audio-btn-inline" onclick="playAudio('This is delicious! My compliments to the chef.')">🔊</button>
-                <span class="portuguese-translation">Isto está delicioso! Meus cumprimentos ao chef.</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">Thank you, I'm glad you're enjoying it.</span>
-                <button class="audio-btn-inline" onclick="playAudio('Thank you, I\'m glad you\'re enjoying it.')">🔊</button>
-                <span class="portuguese-translation">Obrigado, fico feliz que esteja gostando.</span>
-            </div>
-        </div>
-
-        <!-- 12. Pedindo Pizza -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">12. Pedindo Pizza (Ordering Pizza)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">We'd like to order a large pepperoni pizza.</span>
-                <button class="audio-btn-inline" onclick="playAudio('We\'d like to order a large pepperoni pizza.')">🔊</button>
-                <span class="portuguese-translation">Gostaríamos de pedir uma pizza grande de pepperoni.</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Atendente:</span>
-                <span class="english-text">Sure, anything else with that?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Sure, anything else with that?')">🔊</button>
-                <span class="portuguese-translation">Claro, mais alguma coisa com isso?</span>
-            </div>
-        </div>
-
-        <!-- 13. Pedindo Coberturas Extras -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">13. Coberturas Extras (Extra Toppings)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text"><span class="example-word">Can we get</span> extra cheese on one half of the pizza?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Can we get extra cheese on one half of the pizza?')">🔊</button>
-                <span class="portuguese-translation">Podemos colocar queijo extra em uma metade da pizza?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Atendente:</span>
-                <span class="english-text">Yes, we can do that. It's an extra two dollars.</span>
-                <button class="audio-btn-inline" onclick="playAudio('Yes, we can do that. It\'s an extra two dollars.')">🔊</button>
-                <span class="portuguese-translation">Sim, podemos fazer isso. São dois dólares extra.</span>
-            </div>
-        </div>
-
-        <!-- 14. Em um Café -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">14. Em um Café (At a Cafe)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">Hi, <span class="example-word">can I have</span> a cappuccino and a croissant, please?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Hi, can I have a cappuccino and a croissant, please?')">🔊</button>
-                <span class="portuguese-translation">Oi, pode me ver um cappuccino e um croissant, por favor?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Barista:</span>
-                <span class="english-text">For here or to go?</span>
-                <button class="audio-btn-inline" onclick="playAudio('For here or to go?')">🔊</button>
-                <span class="portuguese-translation">Para aqui ou para levar?</span>
-            </div>
-        </div>
-
-        <!-- 15. Pedindo outra rodada -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">15. Outra Rodada (Another Round)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">Excuse me, <span class="example-word">could we have</span> another round of the same drinks, please?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Excuse me, could we have another round of the same drinks, please?')">🔊</button>
-                <span class="portuguese-translation">Com licença, poderia trazer outra rodada das mesmas bebidas, por favor?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">Coming right up!</span>
-                <button class="audio-btn-inline" onclick="playAudio('Coming right up!')">🔊</button>
-                <span class="portuguese-translation">Saindo agora!</span>
-            </div>
-        </div>
-
-        <!-- 16. Em um Pub -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">16. Em um Pub (At a Pub)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">What beers do you have <span class="example-word">on tap</span>?</span>
-                <button class="audio-btn-inline" onclick="playAudio('What beers do you have on tap?')">🔊</button>
-                <span class="portuguese-translation">Quais cervejas vocês têm na torneira (chope)?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Barman:</span>
-                <span class="english-text">We have a local IPA, a stout, and a pilsner.</span>
-                <button class="audio-btn-inline" onclick="playAudio('We have a local IPA, a stout, and a pilsner.')">🔊</button>
-                <span class="portuguese-translation">Temos uma IPA local, uma stout e uma pilsner.</span>
-            </div>
-        </div>
-
-        <!-- 17. Pedindo Sobremesa -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">17. Pedindo Sobremesa (Ordering Dessert)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">Would you like to see the dessert menu?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Would you like to see the dessert menu?')">🔊</button>
-                <span class="portuguese-translation">Gostariam de ver o menu de sobremesas?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">Yes, please. What do you recommend?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Yes, please. What do you recommend?')">🔊</button>
-                <span class="portuguese-translation">Sim, por favor. O que você recomenda?</span>
-            </div>
-        </div>
-
-        <!-- 18. Pedindo a Conta -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">18. Pedindo a Conta (The Bill)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">Excuse me, <span class="example-word">could we have the bill, please</span>?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Excuse me, could we have the bill, please?')">🔊</button>
-                <span class="portuguese-translation">Com licença, poderia trazer a conta, por favor?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">Of course, I'll bring it right over.</span>
-                <button class="audio-btn-inline" onclick="playAudio('Of course, I\'ll bring it right over.')">🔊</button>
-                <span class="portuguese-translation">Claro, trarei agora mesmo.</span>
-            </div>
-        </div>
-
-        <!-- 19. Dividindo a Conta -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">19. Dividindo a Conta (Splitting)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text"><span class="example-word">Can we split the bill</span> between the four of us?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Can we split the bill between the four of us?')">🔊</button>
-                <span class="portuguese-translation">Podemos dividir a conta entre nós quatro?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">Yes, no problem. I can bring separate bills.</span>
-                <button class="audio-btn-inline" onclick="playAudio('Yes, no problem. I can bring separate bills.')">🔊</button>
-                <span class="portuguese-translation">Sim, sem problemas. Posso trazer contas separadas.</span>
-            </div>
-        </div>
-
-        <!-- 20. Pagando com Cartão -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">20. Pagamento (Payment)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">How will you be paying?</span>
-                <button class="audio-btn-inline" onclick="playAudio('How will you be paying?')">🔊</button>
-                <span class="portuguese-translation">Como será o pagamento?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text"><span class="example-word">By card</span>, please. Do you accept contactless?</span>
-                <button class="audio-btn-inline" onclick="playAudio('By card, please. Do you accept contactless?')">🔊</button>
-                <span class="portuguese-translation">Cartão, por favor. Aceitam aproximação?</span>
-            </div>
-        </div>
-
-        <!-- 21. Gorjeta -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">21. Gorjeta (Tip/Service Charge)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Turista:</span>
-                <span class="english-text">Excuse me, is the <span class="example-word">service charge included</span>?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Excuse me, is the service charge included?')">🔊</button>
-                <span class="portuguese-translation">Com licença, a taxa de serviço está incluída?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">No, it is not, sir.</span>
-                <button class="audio-btn-inline" onclick="playAudio('No, it is not, sir.')">🔊</button>
-                <span class="portuguese-translation">Não, não está, senhor.</span>
-            </div>
-        </div>
-
-        <!-- 22. Pedindo para Levar -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">22. Para Levar (Takeout)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">Could I get this <span class="example-word">to go</span>, please?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Could I get this to go, please?')">🔊</button>
-                <span class="portuguese-translation">Poderia embalar para viagem, por favor?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Atendente:</span>
-                <span class="english-text">Sure, I'll box it up for you.</span>
-                <button class="audio-btn-inline" onclick="playAudio('Sure, I\'ll box it up for you.')">🔊</button>
-                <span class="portuguese-translation">Claro, vou colocar na caixa para você.</span>
-            </div>
-        </div>
-
-        <!-- 23. Banheiro -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">23. Banheiro (Restroom)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">Excuse me, <span class="example-word">where is the restroom</span>?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Excuse me, where is the restroom?')">🔊</button>
-                <span class="portuguese-translation">Com licença, onde fica o banheiro?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">It's just down the hall, to the left.</span>
-                <button class="audio-btn-inline" onclick="playAudio('It\'s just down the hall, to the left.')">🔊</button>
-                <span class="portuguese-translation">Fica logo no corredor, à esquerda.</span>
-            </div>
-        </div>
-
-        <!-- 24. Reclamando do Serviço -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">24. Reclamação (Complaint)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">I'm sorry to bother you, but <span class="example-word">we've been waiting for</span> over 30 minutes to order.</span>
-                <button class="audio-btn-inline" onclick="playAudio('I\'m sorry to bother you, but we\'ve been waiting for over 30 minutes to order.')">🔊</button>
-                <span class="portuguese-translation">Desculpe incomodar, mas estamos esperando há mais de 30 minutos para pedir.</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Gerente:</span>
-                <span class="english-text">I am so sorry about that. I will send a waiter to your table immediately.</span>
-                <button class="audio-btn-inline" onclick="playAudio('I am so sorry about that. I will send a waiter to your table immediately.')">🔊</button>
-                <span class="portuguese-translation">Sinto muitíssimo. Vou enviar um garçom à sua mesa imediatamente.</span>
-            </div>
-        </div>
-
-        <!-- 25. Problema com a Conta -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">25. Erro na Conta (Bill Mistake)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">Excuse me, I think <span class="example-word">there's a mistake on the bill</span>. We didn't order this item.</span>
-                <button class="audio-btn-inline" onclick="playAudio('Excuse me, I think there\'s a mistake on the bill. We didn\'t order this item.')">🔊</button>
-                <span class="portuguese-translation">Com licença, acho que tem um erro na conta. Não pedimos este item.</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">My apologies. Let me correct that for you.</span>
-                <button class="audio-btn-inline" onclick="playAudio('My apologies. Let me correct that for you.')">🔊</button>
-                <span class="portuguese-translation">Minhas desculpas. Vou corrigir isso para você.</span>
-            </div>
-        </div>
-
-        <!-- 26. Wi-Fi -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">26. Wi-Fi</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">Do you have Wi-Fi here? <span class="example-word">What's the password</span>?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Do you have Wi-Fi here? What\'s the password?')">🔊</button>
-                <span class="portuguese-translation">Vocês têm Wi-Fi aqui? Qual é a senha?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Barista:</span>
-                <span class="english-text">Yes, the password is on the little sign on your table.</span>
-                <button class="audio-btn-inline" onclick="playAudio('Yes, the password is on the little sign on your table.')">🔊</button>
-                <span class="portuguese-translation">Sim, a senha está na pequena placa na sua mesa.</span>
-            </div>
-        </div>
-
-        <!-- 27. Menu Infantil -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">27. Menu Infantil (Children's Menu)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">Do you have a <span class="example-word">children's menu</span>?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Do you have a children\'s menu?')">🔊</button>
-                <span class="portuguese-translation">Vocês têm menu infantil?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">We do. I can bring one over for you.</span>
-                <button class="audio-btn-inline" onclick="playAudio('We do. I can bring one over for you.')">🔊</button>
-                <span class="portuguese-translation">Temos. Vou trazer um para você.</span>
-            </div>
-        </div>
-
-        <!-- 28. Saindo -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">28. Saindo (Leaving)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">Thank you, everything was wonderful.</span>
-                <button class="audio-btn-inline" onclick="playAudio('Thank you, everything was wonderful.')">🔊</button>
-                <span class="portuguese-translation">Obrigado, estava tudo maravilhoso.</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Recepcionista:</span>
-                <span class="english-text">We're so glad you enjoyed it. Have a great night!</span>
-                <button class="audio-btn-inline" onclick="playAudio('We\'re so glad you enjoyed it. Have a great night!')">🔊</button>
-                <span class="portuguese-translation">Ficamos felizes que tenha gostado. Tenha uma ótima noite!</span>
-            </div>
-        </div>
-
-        <!-- 29. Happy Hour -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">29. Happy Hour</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">Excuse me, <span class="example-word">are you still doing</span> happy hour?</span>
-                <button class="audio-btn-inline" onclick="playAudio('Excuse me, are you still doing happy hour?')">🔊</button>
-                <span class="portuguese-translation">Com licença, ainda está rolando happy hour?</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Barman:</span>
-                <span class="english-text">Yes, it runs until 7 PM.</span>
-                <button class="audio-btn-inline" onclick="playAudio('Yes, it runs until 7 PM.')">🔊</button>
-                <span class="portuguese-translation">Sim, vai até às 19h.</span>
-            </div>
-        </div>
-
-        <!-- 30. Pedido Incorreto -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">30. Pedido Incorreto (Wrong Order)</span>
-            <div class="dialogue-line">
-                <span class="speaker">Cliente:</span>
-                <span class="english-text">I'm sorry, but I think <span class="example-word">this isn't what I ordered</span>. I ordered the chicken salad.</span>
-                <button class="audio-btn-inline" onclick="playAudio('I\'m sorry, but I think this isn\'t what I ordered. I ordered the chicken salad.')">🔊</button>
-                <span class="portuguese-translation">Desculpe, mas acho que não foi isso que eu pedi. Eu pedi a salada de frango.</span>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Garçom:</span>
-                <span class="english-text">Oh, my sincere apologies. I will correct that immediately.</span>
-                <button class="audio-btn-inline" onclick="playAudio('Oh, my sincere apologies. I will correct that immediately.')">🔊</button>
-                <span class="portuguese-translation">Oh, minhas sinceras desculpas. Vou corrigir isso imediatamente.</span>
-            </div>
-        </div>
-
-        <section id="tarefa-extra" class="extra-task">
-            <h3>Tarefa Extra ✍️</h3>
-            <h4>Translate and Interpret the Text</h4>
-            <p>Read the dialogue below about a couple's anniversary dinner. Pay attention to the different phrases used throughout the evening. Then, try to translate it into Portuguese.</p>
-            <p>
-                <strong>David:</strong> Good evening. We <span class="example-word">have a reservation</span> for two at 7:30 PM under the name David.
-                <br>
-                <strong>Host:</strong> Welcome, Mr. David. Right this way, please. Your table is ready.
-                <br><br>
-                <em>(A few minutes later)</em>
-                <br>
-                <strong>Waiter:</strong> <span class="example-word">Can I get you something to drink</span> to start?
-                <br>
-                <strong>Maria:</strong> Yes, please. I'll have a glass of sparkling water. David, what about you?
-                <br>
-                <strong>David:</strong> I'll have the same. Also, <span class="example-word">what do you recommend</span> from the appetizers?
-                <br>
-                <strong>Waiter:</strong> The calamari is very fresh today.
-                <br>
-                <strong>David:</strong> Perfect. We'll start with the calamari then.
-                <br><br>
-                <em>(After the appetizer)</em>
-                <br>
-                <strong>Waiter:</strong> Are you ready to order your main courses?
-                <br>
-                <strong>Maria:</strong> Almost. I'm trying to decide between the salmon and the steak. A quick question: <span class="example-word">does the sauce for the steak contain</span> any dairy? I'm lactose intolerant.
-                <br>
-                <strong>Waiter:</strong> Let me double-check with the chef... Yes, it does contain cream. The salmon would be a safer choice.
-                <br>
-                <strong>Maria:</strong> Thank you for checking. In that case, <span class="example-word">I'll have the salmon</span>.
-                <br>
-                <strong>David:</strong> And I'll have the steak, medium-rare, please.
-                <br><br>
-                <em>(After the main course)</em>
-                <br>
-                <strong>Maria:</strong> That was absolutely delicious. <span class="example-word">My compliments to the chef!</span>
-                <br>
-                <strong>David:</strong> It really was. Excuse me, <span class="example-word">could we have the bill, please</span>?
-                <br>
-                <strong>Waiter:</strong> Of course. Right away.
-                <br><br>
-                <em>(With the bill)</em>
-                <br>
-                <strong>David:</strong> Everything seems correct. <span class="example-word">Is service included</span>?
-                <br>
-                <strong>Waiter:</strong> No, it is not included.
-                <br>
-                <strong>David:</strong> Okay, thank you. We'll be paying <span class="example-word">by card</span>.
-            </p>
-            <hr>
-            <h4>Quiz</h4>
-            <p>Why did Maria choose the salmon for her main course?</p>
-            <ol class="quiz-options">
-                <li>Because she doesn't like steak.</li>
-                <li>Because the waiter recommended it as the specialty.</li>
-                <li>Because she is a vegetarian.</li>
-                <li>Because the steak sauce contained dairy, which she is intolerant to.</li>
-                <li>Because the salmon was cheaper than the steak.</li>
-            </ol>
-            <details class="gabarito">
-                <summary>Ver Resposta do Quiz</summary>
-                <div class="gabarito-content">
-                    Resposta Correta: <strong>d) Because the steak sauce contained dairy, which she is intolerant to.</strong>
-                </div>
-            </details>
-        </section>
-
-        <section id="conclusao">
-            <h3>Conclusão 🥳</h3>
-            <p>Parabéns por concluir a Aula 43! Você praticou o uso de diversos tempos verbais e vocabulário em contextos de conversas reais em restaurantes, cafés e bares. A habilidade de entender e participar desses diálogos é um dos aspectos mais úteis do aprendizado de um idioma.</p>
-            <p>Continue praticando a escuta e a fala sempre que puder. Quanto mais você se expuser e usar o inglês, mais natural e fluente se tornará.</p>
-            <p>Na Aula 44: "Teste Seus Conhecimentos (Quiz Final e Fixação)", vamos fazer uma grande revisão e um quiz para você testar tudo o que aprendeu ao longo do curso. Prepare-se para o desafio final! Até lá!</p>
-        </section>
-
-        <!-- Botão Navegação Rodapé -->
-        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
     </div>
 
-    <!-- SCRIPT DE ÁUDIO OTIMIZADO -->
+    <div class="container" id="lessonBook">
+        <!-- CAMADA SVG TRANSPARENTE PARA DESENHO, FORMAS E CARIMBOS SOBRE O LIVRO -->
+        <svg id="drawLayer" xmlns="http://www.w3.org/2000/svg"></svg>
+
+        <!-- BOTÕES SUPERIORES: MENU PRINCIPAL + PDF -->
+        <div class="top-actions">
+            <button class="nav-btn" onclick="location.href='https://espaco-liberdade.github.io/inglesipa/'">← Voltar ao Menu Principal</button>
+            <button class="pdf-btn" onclick="printWithNotes()">📄 Salvar como PDF (A4) com Marcações</button>
+        </div>
+
+        <!-- BANNER DO MÓDULO 8 -->
+        <div class="module-welcome">
+            <h2>Módulo 8: Prática Integrada e Desafios – Rumo à Fluência! <span class="emoji-large">🚀🎯</span></h2>
+            <p>Hora de levar toda a gramática dos tempos verbais para a vida real! Vamos treinar a escuta e a fala em diálogos práticos de restaurantes, cafés e bares.</p>
+        </div>
+
+        <h1>
+            Aula 43: Conversas da Vida Real – Em Restaurantes, Cafés e Bares <span class="emoji-large">🍽️☕🍻</span>
+            <span class="subtitle">(Real-Life Conversations – At Restaurants, Cafes, and Bars | Método IPA)</span>
+        </h1>
+
+        <div class="theme-intro">
+            <p><strong>Bem-vindo(a) à Aula 43!</strong> <span class="emoji-small">🎉</span></p>
+            <p><strong>Objetivo:</strong> Nesta aula, vamos praticar a compreensão e o uso do inglês em <strong>situações reais</strong> através de <strong>30 mini-diálogos</strong>. O foco é ver como a gramática e o vocabulário que aprendemos se aplicam em conversas sobre <strong>fazer pedidos, interagir com garçons, resolver problemas e socializar em restaurantes, cafés e pubs</strong>. Aproveite para praticar sua escuta e fala!</p>
+            <p style="margin-bottom: 0;"><strong>✏️ Livro Interativo Completo:</strong> Toque em <strong>▶ Ouvir Diálogo</strong> em qualquer card para escutar as duas falas em sequência (com mudança sutil de voz), ou use o balão <strong>✏️ Caneta / Formas</strong> para <strong>travar a tela</strong> e destacar expressões-chave sem rolagem acidental!</p>
+        </div>
+
+        <!-- BARRA DE GERENCIAMENTO DAS OBSERVAÇÕES E CANETA -->
+        <div class="notes-toolbar">
+            <div class="notes-toolbar-status">
+                <span>📝</span>
+                <span id="notesSummary">Salvo automaticamente (0/3 observações · 0 marcações)</span>
+            </div>
+            <button class="toolbar-btn pen-cta" onclick="openPenDock('pen')">✏️ Caneta & Formas</button>
+            <button class="toolbar-btn" onclick="openPenDock('highlighter')">🖍️ Marca-texto</button>
+            <button class="toolbar-btn" onclick="exportNotesTxt()">💾 Exportar Notas (.txt)</button>
+            <button class="toolbar-btn danger" onclick="showClearConfirm()">🗑️ Limpar Tudo</button>
+
+            <div id="clearConfirmBox" class="inline-confirm">
+                <span><strong>Tem certeza?</strong> Isso apagará todas as suas observações escritas e marcações da Aula 43.</span>
+                <div style="display:flex; gap:8px;">
+                    <button class="confirm-yes" onclick="confirmClearAll()">Sim, apagar tudo</button>
+                    <button class="confirm-no" onclick="hideClearConfirm()">Cancelar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="statusToast" class="toast-banner"></div>
+
+        <!-- ==================== SEÇÃO 43.1: 30 MINI-DIÁLOGOS ==================== -->
+        <section id="sec-43-1">
+            <h2>43.1 Mini-Diálogos: 30 Situações Gastronômicas <span class="emoji-small">🍽️🔊</span></h2>
+            <p>Toque no ícone <strong>🔊</strong> para ouvir cada frase isoladamente, ou clique em <strong>▶ Ouvir Diálogo</strong> para escutar a interação completa entre o cliente e o atendente:</p>
+
+            <div class="search-box">
+                <input type="text" id="dialogueSearch" class="search-input" placeholder="🔍 Filtrar nos 30 mini-diálogos (ex: reservation, allergy, steak, pizza, cappuccino, on tap, bill, split, Wi-Fi)..." onkeyup="filterDialogues()">
+            </div>
+
+            <div class="filter-pills">
+                <button class="filter-pill active" onclick="setCategoryFilter('all', this)">📋 Todos (30)</button>
+                <button class="filter-pill" onclick="setCategoryFilter('restaurante', this)">🍽️ Reserva & Pedidos</button>
+                <button class="filter-pill" onclick="setCategoryFilter('cafe', this)">☕ Café, Pizza & Pub</button>
+                <button class="filter-pill" onclick="setCategoryFilter('problema', this)">⚠️ Problemas & Alergias</button>
+                <button class="filter-pill" onclick="setCategoryFilter('conta', this)">💳 Conta, Extras & Saída</button>
+            </div>
+
+            <div id="dialoguesGrid" class="dialogues-grid"></div>
+
+            <div class="obs-box empty-note" data-obs-wrapper="obs_43_1">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_43_1">📝 Minhas Observações – Seção 43.1 (30 Mini-Diálogos)</label>
+                    <span class="obs-save-badge" id="badge_obs_43_1">✓ Salvo no navegador</span>
+                </div>
+                <textarea id="obs_43_1" class="obs-textarea" data-section-name="43.1 Mini-Diálogos Gastronômicos" placeholder="Anote as expressões que você mais quer memorizar para viagens (ex: Under the name..., For here or to go?, On tap, Split the bill, My compliments to the chef)..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_43_1"></div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO 43.2: TAREFA EXTRA + QUIZ INTERATIVO ==================== -->
+        <section id="sec-43-2" class="extra-task">
+            <h3 style="margin-top:0; border-left-color: var(--purple); color: #6c3483;">43.2 Tarefa Extra: Jantar de Aniversário, Áudio e Quiz Interativo <span class="emoji-small">✍️🎧</span></h3>
+            <p>Leia e escute o diálogo abaixo sobre o jantar de aniversário de casamento de David e Maria. Preste atenção nas frases usadas ao longo da noite (reserva, bebidas, entrada, intolerância à lactose, ponto da carne, elogio e pagamento) e tente traduzir o diálogo na sua caixa de observações!</p>
+
+            <div class="story-card">
+                <div class="story-header">
+                    <strong style="color: #6c3483;">🍷 Dialogue: David & Maria's Anniversary Dinner</strong>
+                    <button id="storyAudioBtn" class="audio-btn-pill" onclick="toggleStoryAudio()">🔊 Ouvir Diálogo Completo</button>
+                </div>
+
+                <div id="storyDialogueContainer"></div>
+            </div>
+
+            <div class="quiz-container">
+                <div class="quiz-question">
+                    <p><strong>Quiz 1 (Compreensão do Diálogo):</strong> Why did Maria choose the salmon for her main course?</p>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! Ela estava justamente em dúvida entre o salmão e o bife.')">a) Because she doesn't like steak.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! O garçom sugeriu o salmão como uma opção mais segura por causa da intolerância dela, não como especialidade.')">b) Because the waiter recommended it as the specialty.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! Ela escolheu salmão (peixe) e cogitou pedir bife (carne).')">c) Because she is a vegetarian.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, true, 'q1', 'Perfeito! Maria perguntou se o molho do bife continha laticínios (dairy) porque ela é intolerante à lactose, e o garçom confirmou que levava creme de leite (cream).')">d) Because the steak sauce contained dairy, which she is intolerant to.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! O diálogo não menciona o preço dos pratos.')">e) Because the salmon was cheaper than the steak.</button>
+                    <div id="feedback-q1" class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p><strong>Quiz 2 (Inglês Natural em Restaurantes):</strong> Qual é a forma mais natural e educada de fazer um pedido ao garçom em inglês?</p>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q2', 'Atenção! &ldquo;Give me&rdquo; soa muito direto e até ríspido ao falar com um garçom.')">a) Give me the salmon and sparkling water.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, true, 'q2', 'Exato! &ldquo;I\'ll have...&rdquo;, &ldquo;I\'d like...&rdquo; ou &ldquo;Could I have...&rdquo; são as formas educadas e naturais usadas pelos nativos!')">b) I'll have the salmon and a glass of sparkling water, please.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q2', 'Incorreto! Em inglês, ao pedir no restaurante, preferimos &ldquo;I\'ll have / I\'d like&rdquo; em vez de &ldquo;I want&rdquo;.')">c) I want that you bring me the salmon now.</button>
+                    <div id="feedback-q2" class="quiz-feedback"></div>
+                </div>
+            </div>
+
+            <div class="obs-box empty-note" data-obs-wrapper="obs_43_2" style="margin-bottom:0;">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_43_2">📝 Minhas Observações – Tarefa Extra (Tradução do Jantar e Anotações)</label>
+                    <span class="obs-save-badge" id="badge_obs_43_2">✓ Salvo no navegador</span>
+                </div>
+                <textarea id="obs_43_2" class="obs-textarea" data-section-name="Tarefa Extra (Tradução)" placeholder="Escreva aqui sua tradução do diálogo de David e Maria ou anote vocabulário útil (sparkling water, calamari, dairy, lactose intolerant, medium-rare)..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_43_2"></div>
+            </div>
+        </section>
+
+        <!-- ==================== CONCLUSÃO ==================== -->
+        <section id="conclusao">
+            <h3>Conclusão da Aula 43 <span class="emoji-small">🥳</span></h3>
+            <div class="nota-dica">
+                <p><strong>Parabéns por concluir a Aula 43!</strong> Você praticou o uso de diversos tempos verbais e vocabulário em contextos de conversas reais em restaurantes, cafés e bares. A habilidade de entender e participar desses diálogos é um dos aspectos mais úteis do aprendizado de um idioma.</p>
+                <p>Continue praticando a escuta e a fala sempre que puder. Quanto mais você se expuser e usar o inglês, mais natural e fluente se tornará.</p>
+                <p style="margin-bottom:0;">Na <strong>próxima aula (Aula 44)</strong>, seguiremos avançando na nossa prática integrada rumo à fluência! Prepare-se para os próximos desafios! Até lá!</p>
+            </div>
+
+            <div class="obs-box empty-note" data-obs-wrapper="obs_final">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_final">📝 Observações Gerais e Resumo Pessoal da Aula 43</label>
+                    <span class="obs-save-badge" id="badge_obs_final">✓ Salvo no navegador</span>
+                </div>
+                <textarea id="obs_final" class="obs-textarea" data-section-name="Resumo Geral da Aula 43" placeholder="Espaço livre para seu resumo final da Aula 43 ou simulação de um pedido que você faria no seu restaurante favorito..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_final"></div>
+            </div>
+        </section>
+
+        <!-- BOTÕES INFERIORES: MENU PRINCIPAL + PDF -->
+        <div class="top-actions" style="margin-top: 26px;">
+            <button class="nav-btn" onclick="location.href='https://espaco-liberdade.github.io/inglesipa/'">← Voltar ao Menu Principal</button>
+            <button class="pdf-btn" onclick="printWithNotes()">📄 Salvar como PDF (A4) com Marcações</button>
+        </div>
+    </div>
+
     <script>
-        let voices = [];
-        
-        function loadVoices() {
-            voices = window.speechSynthesis.getVoices();
+        // =========================================================================
+        // 1. BASE INTEGRAL DOS 30 MINI-DIÁLOGOS DA AULA 43 + DIÁLOGO DA TAREFA EXTRA
+        // =========================================================================
+        const miniDialogues = [
+            {
+                num: 1, cat: "restaurante", title: "Fazer uma Reserva (Booking a Table)",
+                a: { sp: "Cliente", html: "Hello, I'd like to <span class=\"example-word\">make a reservation</span> for two people for tonight at 8 PM, please.", pt: "Olá, gostaria de fazer uma reserva para duas pessoas para hoje às 20h, por favor." },
+                b: { sp: "Recepcionista", html: "Certainly. Under what name?", pt: "Certamente. Em que nome?" }
+            },
+            {
+                num: 2, cat: "restaurante", title: "Chegando ao Restaurante (Arriving)",
+                a: { sp: "Cliente", html: "Hi, we have a reservation for two <span class=\"example-word\">under the name</span> Silva.", pt: "Oi, temos uma reserva para dois em nome de Silva." },
+                b: { sp: "Recepcionista", html: "Perfect. Right this way, please.", pt: "Perfeito. Por aqui, por favor." }
+            },
+            {
+                num: 3, cat: "restaurante", title: "Pedindo Bebidas (Ordering Drinks)",
+                a: { sp: "Garçom", html: "Can I get you something to drink?", pt: "Aceitam algo para beber?" },
+                b: { sp: "Cliente", html: "Yes, I'll have a glass of red wine, please. And just some water for my friend.", pt: "Sim, vou querer uma taça de vinho tinto, por favor. E apenas água para meu amigo." }
+            },
+            {
+                num: 4, cat: "restaurante", title: "Pedindo Recomendações (Recommendations)",
+                a: { sp: "Cliente", html: "Everything looks so good. <span class=\"example-word\">What do you recommend</span>?", pt: "Tudo parece tão bom. O que você recomenda?" },
+                b: { sp: "Garçom", html: "The lasagna is our specialty. It's very popular.", pt: "A lasanha é nossa especialidade. É muito popular." }
+            },
+            {
+                num: 5, cat: "restaurante", title: "Pedindo uma Entrada (Ordering Appetizer)",
+                a: { sp: "Cliente", html: "We'd like to start with the bruschetta, please.", pt: "Gostaríamos de começar com a bruschetta, por favor." },
+                b: { sp: "Garçom", html: "Excellent choice. I'll bring that right out.", pt: "Excelente escolha. Trarei em breve." }
+            },
+            {
+                num: 6, cat: "restaurante", title: "Pedindo o Prato Principal (Main Course)",
+                a: { sp: "Garçom", html: "Are you ready to order your main course?", pt: "Estão prontos para pedir o prato principal?" },
+                b: { sp: "Cliente", html: "Yes, <span class=\"example-word\">I'll have</span> the salmon, and she will have the carbonara pasta.", pt: "Sim, eu vou querer o salmão, e ela vai querer o macarrão à carbonara." }
+            },
+            {
+                num: 7, cat: "problema", title: "Lidando com Alergias (Allergies)",
+                a: { sp: "Cliente", html: "Excuse me, I'm allergic to nuts. <span class=\"example-word\">Does this dish contain</span> any nuts?", pt: "Com licença, sou alérgico a nozes. Este prato contém nozes?" },
+                b: { sp: "Garçom", html: "Let me check with the chef for you.", pt: "Deixe-me verificar com o chef para você." }
+            },
+            {
+                num: 8, cat: "restaurante", title: "Pedido Especial (Special Request)",
+                a: { sp: "Cliente", html: "<span class=\"example-word\">Could I have</span> the salad without onions, please?", pt: "Poderia trazer a salada sem cebola, por favor?" },
+                b: { sp: "Garçom", html: "Of course. No problem at all.", pt: "Claro. Sem problemas." }
+            },
+            {
+                num: 9, cat: "problema", title: "Verificando o Pedido (Checking Order)",
+                a: { sp: "Cliente", html: "Excuse me, we've been waiting for a while. <span class=\"example-word\">Is our food coming soon</span>?", pt: "Com licença, estamos esperando há um tempo. Nossa comida vem logo?" },
+                b: { sp: "Garçom", html: "I'm very sorry for the delay. I'll check on it right now.", pt: "Sinto muito pela demora. Vou verificar agora mesmo." }
+            },
+            {
+                num: 10, cat: "problema", title: "Problema com a Comida (Food Problem)",
+                a: { sp: "Cliente", html: "I'm sorry, but <span class=\"example-word\">my steak is cold</span>. Could you please heat it up?", pt: "Desculpe, mas meu bife está frio. Poderia esquentar, por favor?" },
+                b: { sp: "Garçom", html: "I do apologize. I'll take it back to the kitchen immediately.", pt: "Peço desculpas. Levarei de volta para a cozinha imediatamente." }
+            },
+            {
+                num: 11, cat: "restaurante", title: "Elogiando (Compliments)",
+                a: { sp: "Cliente", html: "This is delicious! My compliments to the chef.", pt: "Isto está delicioso! Meus cumprimentos ao chef." },
+                b: { sp: "Garçom", html: "Thank you, I'm glad you're enjoying it.", pt: "Obrigado, fico feliz que esteja gostando." }
+            },
+            {
+                num: 12, cat: "cafe", title: "Pedindo Pizza (Ordering Pizza)",
+                a: { sp: "Cliente", html: "We'd like to order a large pepperoni pizza.", pt: "Gostaríamos de pedir uma pizza grande de pepperoni." },
+                b: { sp: "Atendente", html: "Sure, anything else with that?", pt: "Claro, mais alguma coisa com isso?" }
+            },
+            {
+                num: 13, cat: "cafe", title: "Coberturas Extras (Extra Toppings)",
+                a: { sp: "Cliente", html: "<span class=\"example-word\">Can we get</span> extra cheese on one half of the pizza?", pt: "Podemos colocar queijo extra em uma metade da pizza?" },
+                b: { sp: "Atendente", html: "Yes, we can do that. It's an extra two dollars.", pt: "Sim, podemos fazer isso. São dois dólares extra." }
+            },
+            {
+                num: 14, cat: "cafe", title: "Em um Café (At a Cafe)",
+                a: { sp: "Cliente", html: "Hi, <span class=\"example-word\">can I have</span> a cappuccino and a croissant, please?", pt: "Oi, pode me ver um cappuccino e um croissant, por favor?" },
+                b: { sp: "Barista", html: "For here or to go?", pt: "Para aqui ou para levar?" }
+            },
+            {
+                num: 15, cat: "cafe", title: "Outra Rodada (Another Round)",
+                a: { sp: "Cliente", html: "Excuse me, <span class=\"example-word\">could we have</span> another round of the same drinks, please?", pt: "Com licença, poderia trazer outra rodada das mesmas bebidas, por favor?" },
+                b: { sp: "Garçom", html: "Coming right up!", pt: "Saindo agora!" }
+            },
+            {
+                num: 16, cat: "cafe", title: "Em um Pub (At a Pub)",
+                a: { sp: "Cliente", html: "What beers do you have <span class=\"example-word\">on tap</span>?", pt: "Quais cervejas vocês têm na torneira (chope)?" },
+                b: { sp: "Barman", html: "We have a local IPA, a stout, and a pilsner.", pt: "Temos uma IPA local, uma stout e uma pilsner." }
+            },
+            {
+                num: 17, cat: "restaurante", title: "Pedindo Sobremesa (Ordering Dessert)",
+                a: { sp: "Garçom", html: "Would you like to see the dessert menu?", pt: "Gostariam de ver o menu de sobremesas?" },
+                b: { sp: "Cliente", html: "Yes, please. What do you recommend?", pt: "Sim, por favor. O que você recomenda?" }
+            },
+            {
+                num: 18, cat: "conta", title: "Pedindo a Conta (The Bill)",
+                a: { sp: "Cliente", html: "Excuse me, <span class=\"example-word\">could we have the bill, please</span>?", pt: "Com licença, poderia trazer a conta, por favor?" },
+                b: { sp: "Garçom", html: "Of course, I'll bring it right over.", pt: "Claro, trarei agora mesmo." }
+            },
+            {
+                num: 19, cat: "conta", title: "Dividindo a Conta (Splitting)",
+                a: { sp: "Cliente", html: "<span class=\"example-word\">Can we split the bill</span> between the four of us?", pt: "Podemos dividir a conta entre nós quatro?" },
+                b: { sp: "Garçom", html: "Yes, no problem. I can bring separate bills.", pt: "Sim, sem problemas. Posso trazer contas separadas." }
+            },
+            {
+                num: 20, cat: "conta", title: "Pagamento (Payment)",
+                a: { sp: "Garçom", html: "How will you be paying?", pt: "Como será o pagamento?" },
+                b: { sp: "Cliente", html: "<span class=\"example-word\">By card</span>, please. Do you accept contactless?", pt: "Cartão, por favor. Aceitam aproximação?" }
+            },
+            {
+                num: 21, cat: "conta", title: "Gorjeta (Tip/Service Charge)",
+                a: { sp: "Turista", html: "Excuse me, is the <span class=\"example-word\">service charge included</span>?", pt: "Com licença, a taxa de serviço está incluída?" },
+                b: { sp: "Garçom", html: "No, it is not, sir.", pt: "Não, não está, senhor." }
+            },
+            {
+                num: 22, cat: "cafe", title: "Para Levar (Takeout)",
+                a: { sp: "Cliente", html: "Could I get this <span class=\"example-word\">to go</span>, please?", pt: "Poderia embalar para viagem, por favor?" },
+                b: { sp: "Atendente", html: "Sure, I'll box it up for you.", pt: "Claro, vou colocar na caixa para você." }
+            },
+            {
+                num: 23, cat: "conta", title: "Banheiro (Restroom)",
+                a: { sp: "Cliente", html: "Excuse me, <span class=\"example-word\">where is the restroom</span>?", pt: "Com licença, onde fica o banheiro?" },
+                b: { sp: "Garçom", html: "It's just down the hall, to the left.", pt: "Fica logo no corredor, à esquerda." }
+            },
+            {
+                num: 24, cat: "problema", title: "Reclamação (Complaint)",
+                a: { sp: "Cliente", html: "I'm sorry to bother you, but <span class=\"example-word\">we've been waiting for</span> over 30 minutes to order.", pt: "Desculpe incomodar, mas estamos esperando há mais de 30 minutos para pedir." },
+                b: { sp: "Gerente", html: "I am so sorry about that. I will send a waiter to your table immediately.", pt: "Sinto muitíssimo. Vou enviar um garçom à sua mesa imediatamente." }
+            },
+            {
+                num: 25, cat: "problema", title: "Erro na Conta (Bill Mistake)",
+                a: { sp: "Cliente", html: "Excuse me, I think <span class=\"example-word\">there's a mistake on the bill</span>. We didn't order this item.", pt: "Com licença, acho que tem um erro na conta. Não pedimos este item." },
+                b: { sp: "Garçom", html: "My apologies. Let me correct that for you.", pt: "Minhas desculpas. Vou corrigir isso para você." }
+            },
+            {
+                num: 26, cat: "cafe", title: "Wi-Fi",
+                a: { sp: "Cliente", html: "Do you have Wi-Fi here? <span class=\"example-word\">What's the password</span>?", pt: "Vocês têm Wi-Fi aqui? Qual é a senha?" },
+                b: { sp: "Barista", html: "Yes, the password is on the little sign on your table.", pt: "Sim, a senha está na pequena placa na sua mesa." }
+            },
+            {
+                num: 27, cat: "restaurante", title: "Menu Infantil (Children's Menu)",
+                a: { sp: "Cliente", html: "Do you have a <span class=\"example-word\">children's menu</span>?", pt: "Vocês têm menu infantil?" },
+                b: { sp: "Garçom", html: "We do. I can bring one over for you.", pt: "Temos. Vou trazer um para você." }
+            },
+            {
+                num: 28, cat: "conta", title: "Saindo (Leaving)",
+                a: { sp: "Cliente", html: "Thank you, everything was wonderful.", pt: "Obrigado, estava tudo maravilhoso." },
+                b: { sp: "Recepcionista", html: "We're so glad you enjoyed it. Have a great night!", pt: "Ficamos felizes que tenha gostado. Tenha uma ótima noite!" }
+            },
+            {
+                num: 29, cat: "cafe", title: "Happy Hour",
+                a: { sp: "Cliente", html: "Excuse me, <span class=\"example-word\">are you still doing</span> happy hour?", pt: "Com licença, ainda está rolando happy hour?" },
+                b: { sp: "Barman", html: "Yes, it runs until 7 PM.", pt: "Sim, vai até às 19h." }
+            },
+            {
+                num: 30, cat: "problema", title: "Pedido Incorreto (Wrong Order)",
+                a: { sp: "Cliente", html: "I'm sorry, but I think <span class=\"example-word\">this isn't what I ordered</span>. I ordered the chicken salad.", pt: "Desculpe, mas acho que não foi isso que eu pedi. Eu pedi a salada de frango." },
+                b: { sp: "Garçom", html: "Oh, my sincere apologies. I will correct that immediately.", pt: "Oh, minhas sinceras desculpas. Vou corrigir isso imediatamente." }
+            }
+        ];
+
+        const extraStoryLines = [
+            { type: "turn", cls: "sp-david", sp: "David", pitch: 0.92, html: "Good evening. We <span class=\"example-word\">have a reservation</span> for two at 7:30 PM under the name David." },
+            { type: "turn", cls: "sp-staff", sp: "Host", pitch: 1.0, html: "Welcome, Mr. David. Right this way, please. Your table is ready." },
+            { type: "scene", text: "A few minutes later" },
+            { type: "turn", cls: "sp-staff", sp: "Waiter", pitch: 0.98, html: "<span class=\"example-word\">Can I get you something to drink</span> to start?" },
+            { type: "turn", cls: "sp-maria", sp: "Maria", pitch: 1.1, html: "Yes, please. I'll have a glass of sparkling water. David, what about you?" },
+            { type: "turn", cls: "sp-david", sp: "David", pitch: 0.92, html: "I'll have the same. Also, <span class=\"example-word\">what do you recommend</span> from the appetizers?" },
+            { type: "turn", cls: "sp-staff", sp: "Waiter", pitch: 0.98, html: "The calamari is very fresh today." },
+            { type: "turn", cls: "sp-david", sp: "David", pitch: 0.92, html: "Perfect. We'll start with the calamari then." },
+            { type: "scene", text: "After the appetizer" },
+            { type: "turn", cls: "sp-staff", sp: "Waiter", pitch: 0.98, html: "Are you ready to order your main courses?" },
+            { type: "turn", cls: "sp-maria", sp: "Maria", pitch: 1.1, html: "Almost. I'm trying to decide between the salmon and the steak. A quick question: <span class=\"example-word\">does the sauce for the steak contain</span> any dairy? I'm lactose intolerant." },
+            { type: "turn", cls: "sp-staff", sp: "Waiter", pitch: 0.98, html: "Let me double-check with the chef... Yes, it does contain cream. The salmon would be a safer choice." },
+            { type: "turn", cls: "sp-maria", sp: "Maria", pitch: 1.1, html: "Thank you for checking. In that case, <span class=\"example-word\">I'll have the salmon</span>." },
+            { type: "turn", cls: "sp-david", sp: "David", pitch: 0.92, html: "And I'll have the steak, medium-rare, please." },
+            { type: "scene", text: "After the main course" },
+            { type: "turn", cls: "sp-maria", sp: "Maria", pitch: 1.1, html: "That was absolutely delicious. <span class=\"example-word\">My compliments to the chef!</span>" },
+            { type: "turn", cls: "sp-david", sp: "David", pitch: 0.92, html: "It really was. Excuse me, <span class=\"example-word\">could we have the bill, please</span>?" },
+            { type: "turn", cls: "sp-staff", sp: "Waiter", pitch: 0.98, html: "Of course. Right away." },
+            { type: "scene", text: "With the bill" },
+            { type: "turn", cls: "sp-david", sp: "David", pitch: 0.92, html: "Everything seems correct. <span class=\"example-word\">Is service included</span>?" },
+            { type: "turn", cls: "sp-staff", sp: "Waiter", pitch: 0.98, html: "No, it is not included." },
+            { type: "turn", cls: "sp-david", sp: "David", pitch: 0.92, html: "Okay, thank you. We'll be paying <span class=\"example-word\">by card</span>." }
+        ];
+
+        const STORAGE_PREFIX = 'inglesipa_aula43_';
+        let activeCategory = 'all';
+
+        function stripHtml(str) {
+            return String(str || '').replace(/<[^>]+>/g, '');
         }
 
-        loadVoices();
+        // =========================================================================
+        // 2. RENDERIZAÇÃO DOS 30 MINI-DIÁLOGOS E DA TAREFA EXTRA
+        // =========================================================================
+        function renderMiniDialogues() {
+            const grid = document.getElementById('dialoguesGrid');
+            grid.innerHTML = miniDialogues.map((d, idx) => {
+                const searchData = `#${d.num} ${d.title} ${stripHtml(d.a.html)} ${d.a.pt} ${stripHtml(d.b.html)} ${d.b.pt}`.toLowerCase().replace(/"/g, '&quot;');
+                return `
+                <article class="dialogue-card cat-${d.cat}" id="dcard_${idx}" data-cat="${d.cat}" data-search="${searchData}">
+                    <div class="dialogue-card-header">
+                        <div class="dialogue-title-wrap">
+                            <span class="num-badge">${d.num}</span>
+                            <span class="dialogue-title">${d.title}</span>
+                        </div>
+                        <button class="play-pair-btn" id="pairBtn_${idx}" onclick="playDialoguePair(${idx})" title="Ouvir as duas falas deste mini-diálogo em sequência">▶ Ouvir Diálogo</button>
+                    </div>
+                    <div class="dialogue-line">
+                        <div class="speaker-row">
+                            <span class="speaker">${d.a.sp}:</span>
+                            <button class="audio-btn-inline" onclick="playSingleMiniLine(${idx}, 'a')" title="Ouvir esta fala">🔊</button>
+                        </div>
+                        <span class="english-text">${d.a.html}</span>
+                        <span class="portuguese-translation">${d.a.pt}</span>
+                    </div>
+                    <div class="dialogue-line reply">
+                        <div class="speaker-row">
+                            <span class="speaker">${d.b.sp}:</span>
+                            <button class="audio-btn-inline" onclick="playSingleMiniLine(${idx}, 'b')" title="Ouvir esta resposta">🔊</button>
+                        </div>
+                        <span class="english-text">${d.b.html}</span>
+                        <span class="portuguese-translation">${d.b.pt}</span>
+                    </div>
+                </article>`;
+            }).join('');
+        }
 
-        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        function renderExtraStory() {
+            const box = document.getElementById('storyDialogueContainer');
+            box.innerHTML = extraStoryLines.map((line, idx) => {
+                if (line.type === 'scene') {
+                    return `<div class="scene-divider">⏱️ ${line.text}</div>`;
+                }
+                return `
+                <div class="story-turn ${line.cls}">
+                    <div><strong>${line.sp}:</strong> ${line.html}</div>
+                    <button class="audio-btn-inline" onclick="playStorySingleLine(${idx})" title="Ouvir fala de ${line.sp}">🔊</button>
+                </div>`;
+            }).join('');
+        }
+
+        function setCategoryFilter(cat, btnEl) {
+            activeCategory = cat;
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            filterDialogues();
+        }
+
+        function filterDialogues() {
+            const q = document.getElementById('dialogueSearch').value.toLowerCase();
+            miniDialogues.forEach((d, idx) => {
+                const card = document.getElementById(`dcard_${idx}`);
+                const matchesCat = activeCategory === 'all' || d.cat === activeCategory;
+                const matchesSearch = card.getAttribute('data-search').includes(q);
+                card.style.display = (matchesCat && matchesSearch) ? '' : 'none';
+            });
+            syncSvgSize();
+        }
+
+        // =========================================================================
+        // 3. SISTEMA AVANÇADO DE DESENHO, FORMAS, CARIMBOS E TRAVA REAL DE TELA
+        // =========================================================================
+        const DRAWINGS_KEY = 'drawings_v2';
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const drawLayer = document.getElementById('drawLayer');
+        const lessonBook = document.getElementById('lessonBook');
+
+        let penDockOpen = false;
+        let currentTool = 'pen'; // pen | highlighter | rect | ellipse | arrow | stamp-question | stamp-x | stamp-check | eraser
+        let currentColor = '#e11d48';
+        let currentPenSize = 4;
+        let strokesHidden = false;
+        let strokes = [];
+        let isDrawing = false;
+        let isErasing = false;
+        let activeStroke = null;
+        let activeEl = null;
+
+        // BLOQUEIO TOTAL DE ROLAGEM NO CELULAR / TABLET / DESKTOP QUANDO A CANETA ESTIVER ATIVA
+        function preventTouchScroll(e) {
+            if (!penDockOpen) return;
+            if (e.target && (e.target.closest('#penDock') || e.target.closest('#penFab'))) {
+                return;
+            }
+            e.preventDefault();
+        }
+
+        function preventWheelScroll(e) {
+            if (!penDockOpen) return;
+            e.preventDefault();
+        }
+
+        document.addEventListener('touchmove', preventTouchScroll, { passive: false });
+        document.addEventListener('wheel', preventWheelScroll, { passive: false });
+
+        // Atalho seguro no teclado (apenas ESC para destravar a tela sem conflitar com letras)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && penDockOpen) {
+                closePenDock();
+                showToast('🔓 Tela destravada para leitura e rolagem!');
+            }
+        });
+
+        function syncSvgSize() {
+            if (!lessonBook || !drawLayer) return;
+            const w = lessonBook.clientWidth;
+            const h = lessonBook.scrollHeight;
+            drawLayer.setAttribute('width', w);
+            drawLayer.setAttribute('height', h);
+            drawLayer.style.height = h + 'px';
+        }
+
+        function buildSmoothPath(points) {
+            if (!points || points.length === 0) return '';
+            if (points.length === 1) {
+                const [x, y] = points[0];
+                return `M ${x} ${y} L ${x + 0.1} ${y + 0.1}`;
+            }
+            let d = `M ${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
+            for (let i = 1; i < points.length - 1; i++) {
+                const midX = ((points[i][0] + points[i + 1][0]) / 2).toFixed(1);
+                const midY = ((points[i][1] + points[i + 1][1]) / 2).toFixed(1);
+                d += ` Q ${points[i][0].toFixed(1)} ${points[i][1].toFixed(1)}, ${midX} ${midY}`;
+            }
+            const last = points[points.length - 1];
+            d += ` L ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+            return d;
+        }
+
+        function createSvgElementForStroke(s) {
+            if (s.tool === 'pen' || s.tool === 'highlighter') {
+                const path = document.createElementNS(svgNS, 'path');
+                path.setAttribute('d', buildSmoothPath(s.points));
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', s.color);
+                path.setAttribute('stroke-linecap', 'round');
+                path.setAttribute('stroke-linejoin', 'round');
+                if (s.tool === 'highlighter') {
+                    path.setAttribute('stroke-width', s.width * 4.5);
+                    path.setAttribute('stroke-opacity', '0.36');
+                    path.classList.add('stroke-highlighter');
+                } else {
+                    path.setAttribute('stroke-width', s.width);
+                    path.setAttribute('stroke-opacity', '0.94');
+                }
+                return path;
+            }
+
+            if (s.tool === 'rect') {
+                const rect = document.createElementNS(svgNS, 'rect');
+                const x = Math.min(s.x1, s.x2);
+                const y = Math.min(s.y1, s.y2);
+                const w = Math.abs(s.x2 - s.x1);
+                const h = Math.abs(s.y2 - s.y1);
+                rect.setAttribute('x', x.toFixed(1));
+                rect.setAttribute('y', y.toFixed(1));
+                rect.setAttribute('width', w.toFixed(1));
+                rect.setAttribute('height', h.toFixed(1));
+                rect.setAttribute('rx', '4');
+                rect.setAttribute('fill', 'none');
+                rect.setAttribute('stroke', s.color);
+                rect.setAttribute('stroke-width', Math.max(2, s.width * 0.78));
+                rect.setAttribute('stroke-opacity', '0.94');
+                return rect;
+            }
+
+            if (s.tool === 'ellipse') {
+                const el = document.createElementNS(svgNS, 'ellipse');
+                const cx = (s.x1 + s.x2) / 2;
+                const cy = (s.y1 + s.y2) / 2;
+                const rx = Math.abs(s.x2 - s.x1) / 2;
+                const ry = Math.abs(s.y2 - s.y1) / 2;
+                el.setAttribute('cx', cx.toFixed(1));
+                el.setAttribute('cy', cy.toFixed(1));
+                el.setAttribute('rx', rx.toFixed(1));
+                el.setAttribute('ry', ry.toFixed(1));
+                el.setAttribute('fill', 'none');
+                el.setAttribute('stroke', s.color);
+                el.setAttribute('stroke-width', Math.max(2, s.width * 0.78));
+                el.setAttribute('stroke-opacity', '0.94');
+                return el;
+            }
+
+            if (s.tool === 'arrow') {
+                const g = document.createElementNS(svgNS, 'g');
+                const strokeW = Math.max(2, s.width * 0.65);
+
+                const line = document.createElementNS(svgNS, 'line');
+                line.setAttribute('x1', s.x1.toFixed(1));
+                line.setAttribute('y1', s.y1.toFixed(1));
+                line.setAttribute('x2', s.x2.toFixed(1));
+                line.setAttribute('y2', s.y2.toFixed(1));
+                line.setAttribute('stroke', s.color);
+                line.setAttribute('stroke-width', strokeW);
+                line.setAttribute('stroke-linecap', 'round');
+                g.appendChild(line);
+
+                const angle = Math.atan2(s.y2 - s.y1, s.x2 - s.x1);
+                const headLen = 10 + s.width * 1.3;
+                const spread = Math.PI / 6.5;
+
+                const hx1 = s.x2 - headLen * Math.cos(angle - spread);
+                const hy1 = s.y2 - headLen * Math.sin(angle - spread);
+                const hx2 = s.x2 - headLen * Math.cos(angle + spread);
+                const hy2 = s.y2 - headLen * Math.sin(angle + spread);
+
+                const head = document.createElementNS(svgNS, 'path');
+                head.setAttribute('d', `M ${hx1.toFixed(1)} ${hy1.toFixed(1)} L ${s.x2.toFixed(1)} ${s.y2.toFixed(1)} L ${hx2.toFixed(1)} ${hy2.toFixed(1)}`);
+                head.setAttribute('fill', 'none');
+                head.setAttribute('stroke', s.color);
+                head.setAttribute('stroke-width', strokeW);
+                head.setAttribute('stroke-linecap', 'round');
+                head.setAttribute('stroke-linejoin', 'round');
+                g.appendChild(head);
+                return g;
+            }
+
+            if (s.tool === 'stamp-question' || s.tool === 'stamp-x' || s.tool === 'stamp-check') {
+                const g = document.createElementNS(svgNS, 'g');
+                const cx = s.x;
+                const cy = s.y;
+                const sz = s.size || 24;
+                const sw = Math.max(2.6, s.width * 0.85);
+
+                if (s.tool === 'stamp-check') {
+                    const p = document.createElementNS(svgNS, 'path');
+                    p.setAttribute('d', `M ${(cx - 0.55 * sz).toFixed(1)} ${(cy + 0.04 * sz).toFixed(1)} L ${(cx - 0.14 * sz).toFixed(1)} ${(cy + 0.45 * sz).toFixed(1)} L ${(cx + 0.58 * sz).toFixed(1)} ${(cy - 0.45 * sz).toFixed(1)}`);
+                    p.setAttribute('fill', 'none');
+                    p.setAttribute('stroke', s.color);
+                    p.setAttribute('stroke-width', sw);
+                    p.setAttribute('stroke-linecap', 'round');
+                    p.setAttribute('stroke-linejoin', 'round');
+                    g.appendChild(p);
+                } else if (s.tool === 'stamp-x') {
+                    const p = document.createElementNS(svgNS, 'path');
+                    p.setAttribute('d', `M ${(cx - 0.44 * sz).toFixed(1)} ${(cy - 0.44 * sz).toFixed(1)} L ${(cx + 0.44 * sz).toFixed(1)} ${(cy + 0.44 * sz).toFixed(1)} M ${(cx + 0.44 * sz).toFixed(1)} ${(cy - 0.44 * sz).toFixed(1)} L ${(cx - 0.44 * sz).toFixed(1)} ${(cy + 0.44 * sz).toFixed(1)}`);
+                    p.setAttribute('fill', 'none');
+                    p.setAttribute('stroke', s.color);
+                    p.setAttribute('stroke-width', sw);
+                    p.setAttribute('stroke-linecap', 'round');
+                    g.appendChild(p);
+                } else if (s.tool === 'stamp-question') {
+                    const curve = document.createElementNS(svgNS, 'path');
+                    curve.setAttribute('d', `M ${(cx - 0.28 * sz).toFixed(1)} ${(cy - 0.24 * sz).toFixed(1)} C ${(cx - 0.28 * sz).toFixed(1)} ${(cy - 0.62 * sz).toFixed(1)}, ${(cx + 0.34 * sz).toFixed(1)} ${(cy - 0.62 * sz).toFixed(1)}, ${(cx + 0.34 * sz).toFixed(1)} ${(cy - 0.24 * sz).toFixed(1)} C ${(cx + 0.34 * sz).toFixed(1)} ${(cy - 0.02 * sz).toFixed(1)}, ${cx.toFixed(1)} ${(cy + 0.02 * sz).toFixed(1)}, ${cx.toFixed(1)} ${(cy + 0.2 * sz).toFixed(1)}`);
+                    curve.setAttribute('fill', 'none');
+                    curve.setAttribute('stroke', s.color);
+                    curve.setAttribute('stroke-width', sw);
+                    curve.setAttribute('stroke-linecap', 'round');
+                    g.appendChild(curve);
+
+                    const dot = document.createElementNS(svgNS, 'circle');
+                    dot.setAttribute('cx', cx.toFixed(1));
+                    dot.setAttribute('cy', (cy + 0.46 * sz).toFixed(1));
+                    dot.setAttribute('r', Math.max(2, sw * 0.62).toFixed(1));
+                    dot.setAttribute('fill', s.color);
+                    g.appendChild(dot);
+                }
+                return g;
+            }
+            return null;
+        }
+
+        function renderAllStrokes() {
+            drawLayer.innerHTML = '';
+            strokes.forEach(s => {
+                const el = createSvgElementForStroke(s);
+                if (el) drawLayer.appendChild(el);
+            });
+            updateNotesSummary();
+        }
+
+        function saveStrokes() {
+            try {
+                const compact = strokes.map(s => {
+                    if (s.tool === 'pen' || s.tool === 'highlighter') {
+                        return {
+                            id: s.id, tool: s.tool, color: s.color, width: s.width,
+                            points: s.points.map(p => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10])
+                        };
+                    }
+                    if (s.tool === 'rect' || s.tool === 'ellipse' || s.tool === 'arrow') {
+                        return {
+                            id: s.id, tool: s.tool, color: s.color, width: s.width,
+                            x1: Math.round(s.x1 * 10) / 10, y1: Math.round(s.y1 * 10) / 10,
+                            x2: Math.round(s.x2 * 10) / 10, y2: Math.round(s.y2 * 10) / 10
+                        };
+                    }
+                    return {
+                        id: s.id, tool: s.tool, color: s.color, width: s.width,
+                        x: Math.round(s.x * 10) / 10, y: Math.round(s.y * 10) / 10, size: s.size
+                    };
+                });
+                window.localStorage.setItem(STORAGE_PREFIX + DRAWINGS_KEY, JSON.stringify(compact));
+            } catch (e) {
+                console.warn('Não foi possível salvar os desenhos no localStorage:', e);
+            }
+            updateNotesSummary();
+        }
+
+        function loadStrokes() {
+            try {
+                const raw = window.localStorage.getItem(STORAGE_PREFIX + DRAWINGS_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        strokes = parsed;
+                        renderAllStrokes();
+                    }
+                }
+            } catch (e) {
+                strokes = [];
+            }
+        }
+
+        function getRelativePoint(e) {
+            const rect = lessonBook.getBoundingClientRect();
+            return [e.clientX - rect.left, e.clientY - rect.top];
+        }
+
+        function pointToSegmentDist(px, py, x1, y1, x2, y2) {
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const lenSq = dx * dx + dy * dy;
+            if (lenSq === 0) return Math.hypot(px - x1, py - y1);
+            let t = ((px - x1) * dx + (py - y1) * dy) / lenSq;
+            t = Math.max(0, Math.min(1, t));
+            return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+        }
+
+        function isPointHittingStroke(x, y, s) {
+            const tol = 18;
+            if (s.tool === 'pen' || s.tool === 'highlighter') {
+                const r = s.tool === 'highlighter' ? Math.max(tol, s.width * 2.5) : tol;
+                for (let i = 0; i < s.points.length; i++) {
+                    if (Math.hypot(s.points[i][0] - x, s.points[i][1] - y) <= r) return true;
+                }
+                return false;
+            }
+            if (s.tool === 'rect') {
+                const minX = Math.min(s.x1, s.x2), maxX = Math.max(s.x1, s.x2);
+                const minY = Math.min(s.y1, s.y2), maxY = Math.max(s.y1, s.y2);
+                return (
+                    pointToSegmentDist(x, y, minX, minY, maxX, minY) <= tol ||
+                    pointToSegmentDist(x, y, maxX, minY, maxX, maxY) <= tol ||
+                    pointToSegmentDist(x, y, maxX, maxY, minX, maxY) <= tol ||
+                    pointToSegmentDist(x, y, minX, maxY, minX, minY) <= tol
+                );
+            }
+            if (s.tool === 'ellipse') {
+                const cx = (s.x1 + s.x2) / 2, cy = (s.y1 + s.y2) / 2;
+                const rx = Math.max(4, Math.abs(s.x2 - s.x1) / 2);
+                const ry = Math.max(4, Math.abs(s.y2 - s.y1) / 2);
+                for (let a = 0; a < 36; a++) {
+                    const rad = (a / 36) * Math.PI * 2;
+                    const ex = cx + rx * Math.cos(rad);
+                    const ey = cy + ry * Math.sin(rad);
+                    if (Math.hypot(ex - x, ey - y) <= tol) return true;
+                }
+                return false;
+            }
+            if (s.tool === 'arrow') {
+                return pointToSegmentDist(x, y, s.x1, s.y1, s.x2, s.y2) <= tol;
+            }
+            if (s.tool.startsWith('stamp-')) {
+                const hitR = Math.max(22, (s.size || 24) * 0.85);
+                return Math.hypot(s.x - x, s.y - y) <= hitR;
+            }
+            return false;
+        }
+
+        function eraseAtPoint(x, y) {
+            const beforeLen = strokes.length;
+            strokes = strokes.filter(s => !isPointHittingStroke(x, y, s));
+            if (strokes.length !== beforeLen) {
+                renderAllStrokes();
+                saveStrokes();
+            }
+        }
+
+        drawLayer.addEventListener('pointerdown', (e) => {
+            if (!penDockOpen) return;
+            if (strokesHidden) toggleDrawingsVisibility();
+            e.preventDefault();
+            try { drawLayer.setPointerCapture(e.pointerId); } catch (err) {}
+            const [x, y] = getRelativePoint(e);
+
+            if (currentTool === 'eraser') {
+                isErasing = true;
+                eraseAtPoint(x, y);
+                return;
+            }
+
+            if (currentTool.startsWith('stamp-')) {
+                const stampSize = currentPenSize <= 2.5 ? 18 : (currentPenSize <= 4 ? 26 : 36);
+                const stamp = {
+                    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+                    tool: currentTool,
+                    color: currentColor,
+                    width: currentPenSize,
+                    x, y,
+                    size: stampSize
+                };
+                strokes.push(stamp);
+                const el = createSvgElementForStroke(stamp);
+                if (el) drawLayer.appendChild(el);
+                saveStrokes();
+                return;
+            }
+
+            isDrawing = true;
+            const newId = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+            if (currentTool === 'pen' || currentTool === 'highlighter') {
+                activeStroke = {
+                    id: newId,
+                    tool: currentTool,
+                    color: currentColor,
+                    width: currentPenSize,
+                    points: [[x, y]]
+                };
+            } else {
+                activeStroke = {
+                    id: newId,
+                    tool: currentTool,
+                    color: currentColor,
+                    width: currentPenSize,
+                    x1: x, y1: y,
+                    x2: x, y2: y
+                };
+            }
+
+            activeEl = createSvgElementForStroke(activeStroke);
+            if (activeEl) drawLayer.appendChild(activeEl);
+        });
+
+        drawLayer.addEventListener('pointermove', (e) => {
+            if (!penDockOpen) return;
+            const [x, y] = getRelativePoint(e);
+
+            if (isErasing && currentTool === 'eraser') {
+                e.preventDefault();
+                eraseAtPoint(x, y);
+                return;
+            }
+
+            if (!isDrawing || !activeStroke || !activeEl) return;
+            e.preventDefault();
+
+            if (activeStroke.tool === 'pen' || activeStroke.tool === 'highlighter') {
+                const pts = activeStroke.points;
+                const prev = pts[pts.length - 1];
+                if ((x - prev[0]) ** 2 + (y - prev[1]) ** 2 >= 9) {
+                    pts.push([x, y]);
+                    activeEl.setAttribute('d', buildSmoothPath(pts));
+                }
+            } else {
+                activeStroke.x2 = x;
+                activeStroke.y2 = y;
+                const updatedEl = createSvgElementForStroke(activeStroke);
+                if (updatedEl) {
+                    drawLayer.replaceChild(updatedEl, activeEl);
+                    activeEl = updatedEl;
+                }
+            }
+        });
+
+        function finishPointerAction() {
+            if (isErasing) {
+                isErasing = false;
+                return;
+            }
+            if (!isDrawing || !activeStroke) return;
+            isDrawing = false;
+
+            if (activeStroke.tool === 'rect' || activeStroke.tool === 'ellipse' || activeStroke.tool === 'arrow') {
+                const dist = Math.hypot(activeStroke.x2 - activeStroke.x1, activeStroke.y2 - activeStroke.y1);
+                if (dist < 6) {
+                    if (activeEl && activeEl.parentNode) activeEl.parentNode.removeChild(activeEl);
+                    activeStroke = null;
+                    activeEl = null;
+                    return;
+                }
+            }
+
+            strokes.push(activeStroke);
+            activeStroke = null;
+            activeEl = null;
+            saveStrokes();
+        }
+
+        drawLayer.addEventListener('pointerup', finishPointerAction);
+        drawLayer.addEventListener('pointercancel', finishPointerAction);
+
+        function togglePenMode() {
+            if (penDockOpen) {
+                closePenDock();
+            } else {
+                openPenDock('pen');
+            }
+        }
+
+        function openPenDock(initialTool) {
+            syncSvgSize();
+            penDockOpen = true;
+            document.documentElement.classList.add('drawing-locked');
+            document.body.classList.add('drawing-locked');
+            document.getElementById('penDock').classList.add('open');
+
+            const fab = document.getElementById('penFab');
+            fab.classList.add('is-locked-mode');
+            fab.innerHTML = '🔓 Destravar Tela';
+
+            setDrawTool(initialTool || 'pen');
+            if (initialTool === 'highlighter') {
+                const yellowSwatch = document.querySelector('.color-swatch[data-color="#facc15"]');
+                if (yellowSwatch) setDrawColor('#facc15', yellowSwatch);
+            }
+        }
+
+        function closePenDock() {
+            penDockOpen = false;
+            isDrawing = false;
+            isErasing = false;
+            document.documentElement.classList.remove('drawing-locked');
+            document.body.classList.remove('drawing-locked');
+            drawLayer.classList.remove('active-pen', 'active-stamp', 'active-eraser');
+            document.getElementById('penDock').classList.remove('open');
+
+            const fab = document.getElementById('penFab');
+            fab.classList.remove('is-locked-mode');
+            fab.innerHTML = '✏️ Caneta / Formas';
+
+            hideClearDrawConfirm();
+        }
+
+        function setDrawTool(tool) {
+            currentTool = tool;
+            const allToolIds = ['pen', 'highlighter', 'rect', 'ellipse', 'arrow', 'stamp-question', 'stamp-x', 'stamp-check', 'eraser'];
+            allToolIds.forEach(id => {
+                const b = document.getElementById('tool-' + id);
+                if (b) b.className = 'dock-btn';
+            });
+
+            drawLayer.classList.remove('active-pen', 'active-stamp', 'active-eraser');
+            const banner = document.getElementById('penModeBanner');
+            const activeBtn = document.getElementById('tool-' + tool);
+
+            if (tool === 'pen') {
+                if (activeBtn) activeBtn.classList.add('active');
+                drawLayer.classList.add('active-pen');
+                banner.textContent = '🔒 Tela TRAVADA (Caneta) — Escreva ou sublinhe livremente sem a tela rolar! Toque em "🔓 Destravar Tela" para rolar.';
+            } else if (tool === 'highlighter') {
+                if (activeBtn) activeBtn.classList.add('active-hl');
+                drawLayer.classList.add('active-pen');
+                banner.textContent = '🔒 Tela TRAVADA (Marca-texto) — Arraste sobre palavras ou expressões para destacar sem cobrir o texto.';
+            } else if (tool === 'rect' || tool === 'ellipse' || tool === 'arrow') {
+                if (activeBtn) activeBtn.classList.add('active-shape');
+                drawLayer.classList.add('active-pen');
+                const labelMap = {
+                    rect: 'Retângulo — Toque e arraste para enquadrar uma frase ou expressão.',
+                    ellipse: 'Círculo / Oval — Toque e arraste para circular qualquer palavra.',
+                    arrow: 'Seta Fina — Arraste do ponto de origem até a palavra que você quer apontar!'
+                };
+                banner.textContent = '🔒 Tela TRAVADA (' + labelMap[tool] + ')';
+            } else if (tool.startsWith('stamp-')) {
+                if (activeBtn) activeBtn.classList.add('active-stamp');
+                drawLayer.classList.add('active-stamp');
+                const stampNames = {
+                    'stamp-question': 'Interrogação (?)',
+                    'stamp-x': 'Símbolo X (✖️)',
+                    'stamp-check': 'Checkmark Correto (✔️)'
+                };
+                banner.textContent = '🔒 Tela TRAVADA (Carimbo ' + stampNames[tool] + ') — Basta dar 1 toque onde quiser carimbar (mude Fina/Média/Grossa para alterar o tamanho).';
+            } else {
+                if (activeBtn) activeBtn.classList.add('active-er');
+                drawLayer.classList.add('active-eraser');
+                banner.textContent = '🔒 Tela TRAVADA (Borracha) — Toque ou arraste sobre qualquer traço, forma ou carimbo para apagar.';
+            }
+        }
+
+        function setDrawColor(hex, btnEl) {
+            currentColor = hex;
+            document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+            if (btnEl) btnEl.classList.add('selected');
+            if (currentTool === 'eraser') setDrawTool('pen');
+        }
+
+        function setPenSize(size, btnEl) {
+            currentPenSize = size;
+            document.querySelectorAll('.size-pill').forEach(p => p.classList.remove('selected'));
+            if (btnEl) btnEl.classList.add('selected');
+        }
+
+        function undoLastStroke() {
+            if (strokes.length === 0) {
+                showToast('Não há nenhuma marcação para desfazer.');
+                return;
+            }
+            strokes.pop();
+            renderAllStrokes();
+            saveStrokes();
+        }
+
+        function toggleDrawingsVisibility() {
+            strokesHidden = !strokesHidden;
+            drawLayer.classList.toggle('hidden-strokes', strokesHidden);
+            const btn = document.getElementById('toggleVisBtn');
+            btn.textContent = strokesHidden ? '👁️ Mostrar' : '👁️ Ocultar';
+        }
+
+        function showClearDrawConfirm() {
+            document.getElementById('clearDrawConfirm').classList.add('show');
+        }
+        function hideClearDrawConfirm() {
+            document.getElementById('clearDrawConfirm').classList.remove('show');
+        }
+        function confirmClearDrawings() {
+            strokes = [];
+            renderAllStrokes();
+            saveStrokes();
+            hideClearDrawConfirm();
+            showToast('🧹 Todas as marcações, formas e carimbos da Aula 43 foram apagados.');
+        }
+
+        // =========================================================================
+        // 4. SISTEMA DE OBSERVAÇÕES AUTO-SALVAS (LOCALSTORAGE + FALLBACK COOKIES)
+        // =========================================================================
+        const saveTimers = {};
+
+        function saveValue(key, val) {
+            const fullKey = STORAGE_PREFIX + key;
+            try {
+                window.localStorage.setItem(fullKey, val);
+            } catch (e) {
+                try {
+                    const encoded = encodeURIComponent(val.slice(0, 1500));
+                    document.cookie = `${fullKey}=${encoded}; max-age=31536000; path=/; SameSite=Lax`;
+                } catch (err) {
+                    console.warn('Armazenamento indisponível:', err);
+                }
+            }
+        }
+
+        function loadValue(key) {
+            const fullKey = STORAGE_PREFIX + key;
+            try {
+                const stored = window.localStorage.getItem(fullKey);
+                if (stored !== null) return stored;
+            } catch (e) {}
+            try {
+                const match = document.cookie.match(new RegExp('(?:^|; )' + fullKey.replace(/[.$?*|{}()[\]\\/+^]/g, '\\$&') + '=([^;]*)'));
+                return match ? decodeURIComponent(match[1]) : '';
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function deleteValue(key) {
+            const fullKey = STORAGE_PREFIX + key;
+            try { window.localStorage.removeItem(fullKey); } catch (e) {}
+            try { document.cookie = `${fullKey}=; max-age=0; path=/; SameSite=Lax`; } catch (e) {}
+        }
+
+        function syncNoteMirror(textarea) {
+            const id = textarea.id;
+            const mirror = document.getElementById('mirror_' + id);
+            const wrapper = document.querySelector(`[data-obs-wrapper="${id}"]`);
+            const text = textarea.value.trim();
+
+            if (mirror) mirror.textContent = textarea.value;
+            if (wrapper) {
+                if (text.length > 0) {
+                    wrapper.classList.add('has-note');
+                    wrapper.classList.remove('empty-note');
+                } else {
+                    wrapper.classList.remove('has-note');
+                    wrapper.classList.add('empty-note');
+                }
+            }
+        }
+
+        function updateNotesSummary() {
+            const textareas = document.querySelectorAll('.obs-textarea');
+            let filled = 0;
+            textareas.forEach(ta => {
+                if (ta.value.trim().length > 0) filled++;
+            });
+            const el = document.getElementById('notesSummary');
+            if (el) {
+                el.textContent = `Salvo automaticamente (${filled}/${textareas.length} observações · ${strokes.length} marcações)`;
+            }
+        }
+
+        function initPersistentFields() {
+            document.querySelectorAll('.obs-textarea').forEach(ta => {
+                const saved = loadValue(ta.id);
+                if (saved) ta.value = saved;
+                syncNoteMirror(ta);
+
+                ta.addEventListener('input', () => {
+                    saveValue(ta.id, ta.value);
+                    syncNoteMirror(ta);
+                    updateNotesSummary();
+                    syncSvgSize();
+
+                    const badge = document.getElementById('badge_' + ta.id);
+                    if (badge) {
+                        badge.classList.add('visible');
+                        clearTimeout(saveTimers[ta.id]);
+                        saveTimers[ta.id] = setTimeout(() => {
+                            badge.classList.remove('visible');
+                        }, 1800);
+                    }
+                });
+            });
+
+            loadStrokes();
+            updateNotesSummary();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('statusToast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        function printWithNotes() {
+            closePenDock();
+            document.querySelectorAll('.obs-textarea').forEach(syncNoteMirror);
+            syncSvgSize();
+            window.print();
+        }
+
+        function exportNotesTxt() {
+            const lines = [];
+            lines.push('=====================================================');
+            lines.push('MÉTODO IPA - MINHAS ANOTAÇÕES DA AULA 43');
+            lines.push('Tema: Conversas da Vida Real - Restaurantes, Cafés e Bares');
+            lines.push('=====================================================\n');
+
+            let hasAny = false;
+            document.querySelectorAll('.obs-textarea').forEach(ta => {
+                const val = ta.value.trim();
+                if (val) {
+                    hasAny = true;
+                    const secName = ta.getAttribute('data-section-name') || ta.id;
+                    lines.push(`--- ${secName} ---`);
+                    lines.push(val + '\n');
+                }
+            });
+
+            if (!hasAny) {
+                showToast('Você ainda não escreveu nenhuma observação para exportar.');
+                return;
+            }
+
+            const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'minhas_observacoes_aula43.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('✅ Arquivo "minhas_observacoes_aula43.txt" baixado com sucesso!');
+        }
+
+        function showClearConfirm() {
+            document.getElementById('clearConfirmBox').classList.add('show');
+        }
+        function hideClearConfirm() {
+            document.getElementById('clearConfirmBox').classList.remove('show');
+        }
+
+        function confirmClearAll() {
+            document.querySelectorAll('.obs-textarea').forEach(ta => {
+                ta.value = '';
+                deleteValue(ta.id);
+                syncNoteMirror(ta);
+            });
+            strokes = [];
+            renderAllStrokes();
+            saveStrokes();
+            updateNotesSummary();
+            hideClearConfirm();
+            showToast('🗑️ Todas as observações e marcações da Aula 43 foram limpas.');
+        }
+
+        // =========================================================================
+        // 5. QUIZ INTERATIVO
+        // =========================================================================
+        function checkQuiz(button, isCorrect, qId, explanation) {
+            const parent = button.parentElement;
+            const buttons = parent.querySelectorAll('.quiz-btn');
+            buttons.forEach(btn => btn.disabled = true);
+
+            const feedback = document.getElementById('feedback-' + qId);
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                button.classList.add('correct');
+                feedback.innerHTML = '✅ ' + explanation;
+                feedback.style.background = '#dcfce7';
+                feedback.style.color = '#14532d';
+            } else {
+                button.classList.add('incorrect');
+                buttons.forEach(btn => {
+                    if (btn.getAttribute('onclick').includes('true')) {
+                        btn.classList.add('correct');
+                    }
+                });
+                feedback.innerHTML = '❌ ' + explanation;
+                feedback.style.background = '#fee2e2';
+                feedback.style.color = '#7f1d1d';
+            }
+            syncSvgSize();
+        }
+
+        // =========================================================================
+        // 6. SINTETIZADOR DE VOZ NATIVO (INDIVIDUAL, POR PAR E DIÁLOGO COMPLETO)
+        // =========================================================================
+        let voices = [];
+        let isStoryPlaying = false;
+        let activePairIdx = null;
+        let activeSeqToken = 0;
+
+        function loadVoices() {
+            if ('speechSynthesis' in window) {
+                voices = window.speechSynthesis.getVoices();
+            }
+        }
+        loadVoices();
+        if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
             window.speechSynthesis.onvoiceschanged = loadVoices;
         }
 
-        function playAudio(text) {
+        function getBestVoice() {
+            if (voices.length === 0) loadVoices();
+            return voices.find(v => /^en(-|_)/i.test(v.lang) && /Google|Premium|Samantha|Microsoft|Natural/i.test(v.name))
+                || voices.find(v => v.lang === 'en-US' && !v.localService)
+                || voices.find(v => v.lang === 'en-US')
+                || voices.find(v => v.lang.startsWith('en'));
+        }
+
+        function stopAllPlayback() {
+            activeSeqToken++;
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
-
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'en-US'; // Define idioma base
-                utterance.rate = 0.85; // Velocidade um pouco mais lenta para aprendizado
-
-                if (voices.length === 0) voices = window.speechSynthesis.getVoices();
-
-                // Estratégia de seleção de voz para evitar "sotaque do sistema"
-                // 1. Tenta voz específica "Google US English" (Android) ou "Samantha" (iOS) ou "Premium"
-                // 2. Tenta qualquer voz 'en-US' que não seja localService (geralmente melhores)
-                // 3. Tenta qualquer voz 'en-US'
-                // 4. Tenta qualquer voz que comece com 'en'
-                
-                let targetVoice = voices.find(voice => 
-                    (voice.name.includes('Google') && voice.lang === 'en-US') || 
-                    (voice.name.includes('Premium') && voice.lang === 'en-US') || 
-                    (voice.name.includes('Samantha') && voice.lang === 'en-US')
-                );
-
-                if (!targetVoice) {
-                    targetVoice = voices.find(voice => voice.lang === 'en-US' && !voice.localService);
-                }
-
-                if (!targetVoice) {
-                    targetVoice = voices.find(voice => voice.lang === 'en-US');
-                }
-
-                if (!targetVoice) {
-                    targetVoice = voices.find(voice => voice.lang.startsWith('en'));
-                }
-
-                if (targetVoice) {
-                    utterance.voice = targetVoice;
-                    // Força o idioma da voz encontrada para garantir
-                    utterance.lang = targetVoice.lang; 
-                }
-
-                window.speechSynthesis.speak(utterance);
-            } else {
-                alert("Desculpe, seu navegador não suporta a reprodução de áudio.");
             }
+            if (activePairIdx !== null) {
+                const oldBtn = document.getElementById(`pairBtn_${activePairIdx}`);
+                if (oldBtn) {
+                    oldBtn.textContent = '▶ Ouvir Diálogo';
+                    oldBtn.classList.remove('playing');
+                }
+                activePairIdx = null;
+            }
+            isStoryPlaying = false;
+            const sBtn = document.getElementById('storyAudioBtn');
+            if (sBtn) {
+                sBtn.textContent = '🔊 Ouvir Diálogo Completo';
+                sBtn.classList.remove('stop');
+            }
+        }
+
+        function makeUtterance(text, pitch = 1) {
+            const u = new SpeechSynthesisUtterance(text);
+            u.rate = 0.85;
+            u.pitch = pitch;
+            const target = getBestVoice();
+            if (target) {
+                u.voice = target;
+                u.lang = target.lang;
+            } else {
+                u.lang = 'en-US';
+            }
+            return u;
+        }
+
+        function playAudio(text, pitch = 1) {
+            if (!('speechSynthesis' in window)) {
+                showToast('⚠️ Seu navegador não oferece leitura de áudio nativa. Use Chrome, Safari ou Edge.');
+                return;
+            }
+            stopAllPlayback();
+            window.speechSynthesis.speak(makeUtterance(text, pitch));
+        }
+
+        function playSingleMiniLine(idx, part) {
+            const d = miniDialogues[idx];
+            if (!d) return;
+            const text = stripHtml(d[part].html);
+            const pitch = part === 'a' ? 0.94 : 1.07;
+            playAudio(text, pitch);
+        }
+
+        function playDialoguePair(idx) {
+            if (!('speechSynthesis' in window)) {
+                showToast('⚠️ Seu navegador não oferece leitura de áudio nativa. Use Chrome, Safari ou Edge.');
+                return;
+            }
+            if (activePairIdx === idx) {
+                stopAllPlayback();
+                return;
+            }
+
+            stopAllPlayback();
+            const d = miniDialogues[idx];
+            if (!d) return;
+
+            const myToken = activeSeqToken;
+            activePairIdx = idx;
+            const btn = document.getElementById(`pairBtn_${idx}`);
+            if (btn) {
+                btn.textContent = '⏹ Parar';
+                btn.classList.add('playing');
+            }
+
+            const u1 = makeUtterance(stripHtml(d.a.html), 0.94);
+            const u2 = makeUtterance(stripHtml(d.b.html), 1.08);
+
+            u1.onend = () => {
+                if (myToken !== activeSeqToken) return;
+                setTimeout(() => {
+                    if (myToken !== activeSeqToken) return;
+                    window.speechSynthesis.speak(u2);
+                }, 400);
+            };
+            u2.onend = () => {
+                if (myToken === activeSeqToken) stopAllPlayback();
+            };
+            u1.onerror = () => {
+                if (myToken === activeSeqToken) stopAllPlayback();
+            };
+            u2.onerror = () => {
+                if (myToken === activeSeqToken) stopAllPlayback();
+            };
+
+            window.speechSynthesis.speak(u1);
+        }
+
+        function playStorySingleLine(idx) {
+            const item = extraStoryLines[idx];
+            if (!item || item.type !== 'turn') return;
+            playAudio(stripHtml(item.html), item.pitch || 1);
+        }
+
+        function toggleStoryAudio() {
+            if (!('speechSynthesis' in window)) {
+                showToast('⚠️ Seu navegador não oferece leitura de áudio nativa. Use Chrome, Safari ou Edge.');
+                return;
+            }
+            if (isStoryPlaying) {
+                stopAllPlayback();
+                return;
+            }
+
+            stopAllPlayback();
+            const myToken = activeSeqToken;
+            isStoryPlaying = true;
+            const btn = document.getElementById('storyAudioBtn');
+            btn.textContent = '⏹ Parar Leitura do Diálogo';
+            btn.classList.add('stop');
+
+            const turns = extraStoryLines.filter(l => l.type === 'turn');
+            let i = 0;
+
+            function speakNextTurn() {
+                if (myToken !== activeSeqToken || i >= turns.length) {
+                    if (myToken === activeSeqToken) stopAllPlayback();
+                    return;
+                }
+                const t = turns[i];
+                const u = makeUtterance(stripHtml(t.html), t.pitch || 1);
+                u.onend = () => {
+                    if (myToken !== activeSeqToken) return;
+                    i++;
+                    setTimeout(speakNextTurn, 420);
+                };
+                u.onerror = () => {
+                    if (myToken === activeSeqToken) stopAllPlayback();
+                };
+                window.speechSynthesis.speak(u);
+            }
+
+            speakNextTurn();
+        }
+
+        // INICIALIZAÇÃO E MONITORAMENTO DE TAMANHO DO LIVRO PARA A CAMADA SVG
+        renderMiniDialogues();
+        renderExtraStory();
+        initPersistentFields();
+        syncSvgSize();
+
+        window.addEventListener('resize', syncSvgSize);
+        if ('ResizeObserver' in window) {
+            const ro = new ResizeObserver(() => syncSvgSize());
+            ro.observe(lessonBook);
         }
     </script>
 </body>
